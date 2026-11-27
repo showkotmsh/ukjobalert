@@ -167,9 +167,9 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
         <div className="gh-premium-hero-overlay" />
 
         <div className="container gh-premium-hero-content">
-          <h1 className="grow-title">FIND{" "}<br />UK{" "}<br /><span className="grow-title-team">JOBS<span className="grow-title-dot">.</span></span></h1>
+          <h1 className="grow-title">Find UK Jobs from Verified Employers</h1>
           <Link href="/post-job" className="grow-post-cta">POST JOBS FOR FREE</Link>
-          <p className="grow-subtitle">Search by role, location or sector.</p>
+          <p className="grow-subtitle">Find free UK jobs from verified employers, by role, location and sector. Explore full-time, part-time and remote vacancies and apply for free.</p>
 
           <form className="gh-premium-search-box" action="/jobs" method="get">
             <label className="gh-premium-search-field gh-keyword-field">
