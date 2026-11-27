@@ -169,7 +169,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
         <div className="container gh-premium-hero-content">
           <h1 className="grow-title">Find UK Jobs from Verified Employers</h1>
           <Link href="/post-job" className="grow-post-cta">POST JOBS FOR FREE</Link>
-          <p className="grow-subtitle">Find free UK jobs from verified employers, by role, location and sector. Explore full-time, part-time and remote vacancies and apply for free.</p>
+          <p className="grow-subtitle">Free UK jobs from employers we've checked on Companies House. Search by role, place or job type — full-time, part-time or remote — and apply free.</p>
 
           <form className="gh-premium-search-box" action="/jobs" method="get">
             <label className="gh-premium-search-field gh-keyword-field">
@@ -348,7 +348,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
 
               <h3>Create An Account</h3>
               <p>
-                Create your free account and start your UK job search.
+                Free to join. Set up your account and start looking.
               </p>
             </div>
 
@@ -362,7 +362,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
 
               <h3>Search Jobs</h3>
               <p>
-                Browse UK vacancies and find opportunities that match your skills.
+                Type a job title or place, pick a category, and see what's open.
               </p>
             </div>
 
@@ -376,7 +376,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
 
               <h3>Save &amp; Apply</h3>
               <p>
-                Save the jobs you like and apply directly to verified UK employers.
+                Save the ones you like and apply straight through the employer's own link. No fee.
               </p>
             </div>
           </div>
