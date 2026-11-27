@@ -11,7 +11,7 @@ export default function HowItWorksPage() {
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#d71920]">How UKJobAlert works</p>
             <h1 className="mt-5 max-w-[780px] text-[44px] font-bold leading-[1.02] tracking-[-2px] text-[#07182d] sm:text-[56px] lg:text-[64px]">One clear route from search to application.</h1>
-            <p className="mt-6 max-w-[720px] text-[16px] leading-7 text-[#5d6673]">Job seekers can find and review current vacancies. Employers complete the required company checks before publishing. Each side gets a focused path without unnecessary steps.</p>
+            <p className="mt-6 max-w-[720px] text-[16px] leading-7 text-[#5d6673]">Job seekers find and check live vacancies. Employers pass the company check before they can post. No extra steps on either side.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href="/jobs" className="inline-flex min-h-[50px] items-center gap-2 bg-[#d71920] px-6 text-[14px] font-bold text-white hover:bg-[#b9151b]">Search jobs <ArrowRight className="h-4 w-4" /></Link><Link href="/post-job" className="inline-flex min-h-[50px] items-center border border-[#cfd5dc] bg-white px-6 text-[14px] font-bold text-[#07182d] hover:bg-[#fafafa]">Post a vacancy</Link></div>
           </div>
           <div className="bg-[#07182d] p-7 text-white sm:p-8">
@@ -34,10 +34,10 @@ export default function HowItWorksPage() {
               <Link href="/jobs" className="mt-7 inline-flex items-center gap-2 text-[13px] font-bold text-[#d71920]">Browse current jobs <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="border-t border-[#cfd5dc]">
-              <Process number="01" icon={Search} title="Search current vacancies" text="Use a keyword, location, sector or job type to narrow the roles currently available on UKJobAlert." />
-              <Process number="02" icon={FileCheck2} title="Read the full listing" text="Review the role, company, location, working pattern, salary where provided and the application information." />
-              <Process number="03" icon={ShieldCheck} title="Review employer information" text="Where verification is shown, specified company information has passed the platform's verification process at the time of the check." />
-              <Process number="04" icon={Mail} title="Apply through the stated route" text="Use the email address or external application page supplied in the vacancy. Check the destination before sharing personal information." last />
+              <Process number="01" icon={Search} title="Search current vacancies" text="Search by keyword, place, sector or job type." />
+              <Process number="02" icon={FileCheck2} title="Read the full listing" text="Role, company, place, hours, pay where given, and how to apply." />
+              <Process number="03" icon={ShieldCheck} title="Review employer information" text="Where you see 'verified', that company's details passed our check at the time." />
+              <Process number="04" icon={Mail} title="Apply through the stated route" text="Use the email or application page in the listing. Check where it goes before you share personal details." last />
             </div>
           </div>
         </div>
@@ -53,10 +53,10 @@ export default function HowItWorksPage() {
               <Link href="/employer/verify" className="mt-7 inline-flex items-center gap-2 text-[13px] font-bold text-[#d71920]">Start employer verification <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="border-t border-[#cfd5dc]">
-              <Process number="01" icon={UserRound} title="Create an employer account" text="Register as an employer so employer tools and job-seeker features remain clearly separated." />
-              <Process number="02" icon={Building2} title="Complete company verification" text="Provide the requested company information. Relevant details may be checked against public Companies House records." />
-              <Process number="03" icon={BriefcaseBusiness} title="Create the vacancy" text="Add the role title, location, job type, salary where applicable, description and application method." />
-              <Process number="04" icon={CheckCircle2} title="Publish and manage" text="Once approved, publish vacancies and use the employer dashboard to edit, close, reopen or remove listings." last />
+              <Process number="01" icon={UserRound} title="Create an employer account" text="Sign up as an employer, so employer tools stay separate from job seeker features." />
+              <Process number="02" icon={Building2} title="Complete company verification" text="Give us the company details we ask for. We may check them against public Companies House records." />
+              <Process number="03" icon={BriefcaseBusiness} title="Create the vacancy" text="Add the role title, place, job type, pay where it applies, description and how to apply." />
+              <Process number="04" icon={CheckCircle2} title="Publish and manage" text="Once approved, publish and use your dashboard to edit, close, reopen or remove listings." last />
             </div>
           </div>
         </div>
@@ -65,18 +65,18 @@ export default function HowItWorksPage() {
       <section className="bg-[#07182d]">
         <div className="mx-auto grid max-w-[1360px] gap-10 px-6 py-14 md:px-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-18 xl:px-12">
           <div><ShieldCheck className="mb-5 h-9 w-9 text-[#f06b70]" strokeWidth={1.8} /><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#f06b70]">What verification means</p><h2 className="mt-3 text-[32px] font-bold leading-[1.08] tracking-[-1px] text-white">An additional company-information check before posting.</h2></div>
-          <div><p className="text-[16px] leading-8 text-white/70">A verified employer has provided specified company information that passed the UKJobAlert verification process at the time of the check. Relevant details can include information available in public company records.</p><p className="mt-5 border-l-2 border-[#d71920] pl-5 text-[13px] leading-7 text-white/55">Verification does not guarantee an employer, vacancy, offer or employment outcome. Job seekers should still assess each opportunity carefully.</p></div>
+          <div><p className="text-[16px] leading-8 text-white/70">A verified employer gave us company details that passed our check at the time. That can include public company records.</p><p className="mt-5 border-l-2 border-[#d71920] pl-5 text-[13px] leading-7 text-white/55">It doesn't guarantee the employer, the job, an offer or a job outcome. Still check each job yourself.</p></div>
         </div>
       </section>
 
       <section className="bg-white">
         <div className="mx-auto grid max-w-[1360px] gap-12 px-6 py-16 md:px-10 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-20 xl:px-12">
           <div><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#d71920]">Apply with care</p><h2 className="mt-4 text-[34px] font-bold leading-[1.08] tracking-[-1.2px] text-[#07182d]">A few checks are always worth making yourself.</h2></div>
-          <div className="border-t border-[#cfd5dc]"><Safety text="Read the full vacancy and confirm the company name before applying." /><Safety text="Be cautious if anyone asks for payment to secure a job, interview or offer." /><Safety text="Check external application websites before submitting personal or sensitive information." /></div>
+          <div className="border-t border-[#cfd5dc]"><Safety text="Read the full listing and confirm the company name before applying." /><Safety text="Never pay to get a job, interview or offer." /><Safety text="Check an external application site before you send personal details." /></div>
         </div>
       </section>
 
-      <section className="border-t border-[#dfe3e8] bg-[#f4f6f8]"><div className="mx-auto flex max-w-[1360px] flex-col gap-6 px-6 py-12 md:px-10 lg:flex-row lg:items-center lg:justify-between xl:px-12"><div><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#d71920]">Start here</p><h2 className="mt-2 text-[30px] font-bold tracking-[-1px] text-[#07182d]">See what is currently hiring across the UK.</h2></div><Link href="/jobs" className="inline-flex min-h-[50px] items-center gap-2 self-start bg-[#07182d] px-6 text-[14px] font-bold text-white lg:self-auto">Find jobs <ArrowRight className="h-4 w-4" /></Link></div></section>
+      <section className="border-t border-[#dfe3e8] bg-[#f4f6f8]"><div className="mx-auto flex max-w-[1360px] flex-col gap-6 px-6 py-12 md:px-10 lg:flex-row lg:items-center lg:justify-between xl:px-12"><div><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#d71920]">Start here</p><h2 className="mt-2 text-[30px] font-bold tracking-[-1px] text-[#07182d]">See what's hiring across the UK now.</h2></div><Link href="/jobs" className="inline-flex min-h-[50px] items-center gap-2 self-start bg-[#07182d] px-6 text-[14px] font-bold text-white lg:self-auto">Find jobs <ArrowRight className="h-4 w-4" /></Link></div></section>
     </main>
   );
 }
