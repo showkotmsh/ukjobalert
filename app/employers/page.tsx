@@ -11,7 +11,7 @@ export default function EmployersPage() {
           <div className="px-6 py-14 md:px-10 lg:py-20 xl:px-12">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#d71920]">For UK employers</p>
             <h1 className="mt-5 max-w-[760px] text-[44px] font-bold leading-[1.02] tracking-[-2px] text-[#07182d] sm:text-[56px] lg:text-[64px]">
-              Hire with clearer listings and a more credible employer profile.
+              Post UK Job Vacancies for Free
             </h1>
             <p className="mt-6 max-w-[690px] text-[16px] leading-7 text-[#5d6673]">
               Complete the required company checks, publish structured vacancies and manage live roles from one employer account. Candidates get the details they need without unnecessary noise.
