@@ -190,6 +190,9 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
   const postedDate = posted ? new Date(posted) : null;
   const expires = value(job.expires_at);
   const expiresDate = expires ? new Date(expires) : null;
+  const salaryMin = Number(first(job, ["salary_min", "min_salary"]).replace(/[^0-9.]/g, "")) || null;
+  const salaryMax = Number(first(job, ["salary_max", "max_salary"]).replace(/[^0-9.]/g, "")) || null;
+  const companyLogoUrl = value(job.company_logo_url);
   const jobSchema = description && location && (safeUrl || safeEmail) && postedDate && !Number.isNaN(postedDate.getTime()) ? {
     "@context": "https://schema.org",
     "@type": "JobPosting",
@@ -197,7 +200,7 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
     description: cleanDescription(description).replace(/\*\*|__/g, ""),
     datePosted: postedDate.toISOString(),
     ...(expiresDate && !Number.isNaN(expiresDate.getTime()) ? { validThrough: expiresDate.toISOString() } : {}),
-    hiringOrganization: { "@type": "Organization", name: companyName },
+    hiringOrganization: { "@type": "Organization", name: companyName, ...(companyLogoUrl ? { logo: companyLogoUrl } : {}) },
     jobLocation: {
       "@type": "Place",
       address: {
@@ -207,6 +210,7 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
       },
     },
     ...(schemaEmploymentType(type) ? { employmentType: schemaEmploymentType(type) } : {}),
+    ...(salaryMin && salaryMax ? { baseSalary: { "@type": "MonetaryAmount", currency: "GBP", value: { "@type": "QuantitativeValue", minValue: salaryMin, maxValue: salaryMax } } } : {}),
     identifier: { "@type": "PropertyValue", name: "UKJobAlert", value: value(job.id) || slug },
     url: `https://www.ukjobalert.com/jobs/${encodeURIComponent(slug)}`,
   } : null;
