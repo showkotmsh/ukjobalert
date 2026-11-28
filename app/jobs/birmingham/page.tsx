@@ -3,7 +3,7 @@ import SeoJobResults from "@/components/seo-job-results";
 
 export const metadata = pageMetadata(
   "Jobs in Birmingham | UK Job Alert",
-  "Browse remote-friendly jobs you can do from Birmingham, UK. Find work-from-home and hybrid roles listed on UK Job Alert, and search all UK jobs by location.",
+  "Looking for work in Birmingham? These are the Birmingham roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Birmingham roles.",
   "/jobs/birmingham"
 );
 
