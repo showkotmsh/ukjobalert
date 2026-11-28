@@ -32,7 +32,7 @@ type SeoJobResultsProps = {
   eyebrow: string;
   title: string;
   description: string;
-  mode: "remote" | "visa";
+  mode: "remote" | "visa"; emptyTitle?: string;
 };
 
 function timeAgo(date: string) {
@@ -158,10 +158,10 @@ export default async function SeoJobResults({
           <div className="border border-[#dfe3e8] bg-white px-7 py-16 text-center">
             <BriefcaseBusiness className="mx-auto h-7 w-7 text-[#667085]" />
             <h2 className="mt-5 text-[20px] font-bold text-[#07182d]">
-              No {modeLabel} vacancies are available right now
+              {emptyTitle ?? `No ${modeLabel} vacancies listed right now`}
             </h2>
             <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#667085]">
-              New verified employer vacancies are added as they are published. Browse all current UK jobs or return soon for new opportunities.
+              New verified employer vacancies are added as they're published. Browse all UK jobs or check back soon.
             </p>
             <Link
               href="/jobs"
