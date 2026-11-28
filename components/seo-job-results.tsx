@@ -165,7 +165,7 @@ export default async function SeoJobResults({
             </p>
             <Link
               href="/jobs"
-              className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white transition hover:bg-[#A50D26]"
+              className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white! transition hover:bg-[#A50D26]"
             >
               Search all UK jobs
             </Link>

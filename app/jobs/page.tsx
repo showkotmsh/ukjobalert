@@ -218,7 +218,7 @@ export default async function JobsPage({ searchParams }: Props) {
                     <BriefcaseBusiness className="mx-auto h-7 w-7 text-[#667085]" />
                     <h3 className="mt-5 text-[20px] font-bold text-[#07182d]">{loadError ? "Unable to load jobs right now" : "No jobs found"}</h3>
                     <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#667085]">{loadError ? "Please refresh or try again shortly." : "Try different keywords or filters."}</p>
-                    <Link href="/jobs" className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white transition hover:bg-[#A50D26]">Reset Filters</Link>
+                    <Link href="/jobs" className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white! transition hover:bg-[#A50D26]">Reset Filters</Link>
                   </div>
                 )}
               </div>
