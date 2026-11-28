@@ -11,9 +11,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import EmployerJobForm from "@/components/EmployerJobForm";
 
 export const metadata = {
-  title: "Submit Job | UKJobAlert",
+  title: "Post a Job | UKJobAlert",
   description:
-    "Post a job vacancy on UKJobAlert. Free job posting for verified UK employers.",
+    "Post a job on UKJobAlert. It's free for verified UK employers — just fill in the vacancy details.",
 };
 
 export default async function PostJobPage() {
@@ -83,12 +83,12 @@ export default async function PostJobPage() {
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight text-[#012169] sm:text-4xl">
-                Submit a Job
+                Post a Job
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64748b] sm:text-base">
-                Create a professional job listing and connect with
-                candidates across the United Kingdom.
+                Tell job seekers about the role.
+                It's free, and it only takes a few minutes.
               </p>
             </div>
 
@@ -105,10 +105,10 @@ export default async function PostJobPage() {
         {/* Footer Note */}
         <div className="mt-8 border-t border-[#e2e8f0] pt-6">
           <p className="text-center text-xs leading-6 text-[#64748b]">
-            UKJobAlert is a free UK job platform. Only verified
-            employers are permitted to publish vacancies.
-            All job listings must be genuine and comply with
-            applicable UK employment laws.
+            UKJobAlert is free for employers and job seekers.
+            Only verified employers can post jobs, and every
+            listing has to be a genuine vacancy that follows
+            UK employment law.
           </p>
         </div>
       </div>

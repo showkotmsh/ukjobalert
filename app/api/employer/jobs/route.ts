@@ -113,7 +113,7 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Job insert failed:", error);
-      return NextResponse.json({ error: "Unable to save job. Check server logs for the database error." }, { status: 500 });
+      return NextResponse.json({ error: "We couldn't save the job. Please try again." }, { status: 500 });
     }
 
     if (data.status === "published") {
