@@ -32,7 +32,8 @@ type SeoJobResultsProps = {
   eyebrow: string;
   title: string;
   description: string;
-  mode: "remote" | "visa"; emptyTitle?: string;
+  mode: "remote" | "visa" | "london" | "manchester" | "birmingham" | "nhs";
+  emptyTitle?: string;
 };
 
 function timeAgo(date: string) {
@@ -96,10 +97,27 @@ export default async function SeoJobResults({
     .gt("expires_at", new Date().toISOString())
     .order("created_at", { ascending: false });
 
-  query =
-    mode === "remote"
-      ? query.eq("workplace_type", "Remote")
-      : query.eq("visa_sponsorship_available", true);
+  // The jobs table has no dedicated city or NHS/sector column: location is
+  // free text (see validateJob in lib/employer-jobs.ts) and company_name
+  // comes from the verified employer record. City pages therefore match
+  // the location string, and the NHS page matches an employer name
+  // containing "NHS". A health employer whose name does not contain "NHS"
+  // will not appear on /jobs/nhs, and a role whose location does not name
+  // the city will not appear on that city's page — by design, so a page
+  // never lists a role it does not claim.
+  if (mode === "remote") {
+    query = query.eq("workplace_type", "Remote");
+  } else if (mode === "visa") {
+    query = query.eq("visa_sponsorship_available", true);
+  } else if (mode === "london") {
+    query = query.ilike("location", "%London%");
+  } else if (mode === "manchester") {
+    query = query.ilike("location", "%Manchester%");
+  } else if (mode === "birmingham") {
+    query = query.ilike("location", "%Birmingham%");
+  } else if (mode === "nhs") {
+    query = query.ilike("company_name", "%NHS%");
+  }
 
   const { data, error } = await query;
   if (error) console.error(error);
@@ -111,7 +129,15 @@ export default async function SeoJobResults({
   const verifiedIds = new Set((verified ?? []).map(row => row.user_id));
   const jobs = candidates.filter(job => verifiedIds.has(job.employer_id));
 
-  const modeLabel = mode === "remote" ? "remote" : "visa sponsorship";
+  const modeLabels: Record<typeof mode, string> = {
+    remote: "remote",
+    visa: "visa sponsorship",
+    london: "London",
+    manchester: "Manchester",
+    birmingham: "Birmingham",
+    nhs: "NHS",
+  };
+  const modeLabel = modeLabels[mode];
 
   return (
     <main className="min-h-screen bg-[#f4f6f8] text-[#101828]">
