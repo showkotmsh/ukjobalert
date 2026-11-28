@@ -10,10 +10,10 @@ export const metadata = pageMetadata(
 export default function LondonJobsPage() {
   return (
     <SeoJobResults
-      mode="remote"
+      mode="remote" emptyTitle="No London vacancies listed right now"
       eyebrow="Jobs in London"
       title="Jobs in London"
-      description="Browse the remote-friendly jobs currently listed on UK Job Alert that you can do from London. Use the full jobs search to filter by location and find more roles based in London."
+      description="Looking for work in London? These are the London roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more London roles."
     />
   );
 }
