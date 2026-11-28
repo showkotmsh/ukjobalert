@@ -5,9 +5,9 @@ import { ArrowRight, BadgeCheck, BriefcaseBusiness, CheckCircle2, CircleHelp, Se
 import styles from "./about.module.css";
 
 const principles = [
-  { number: "01", title: "Clarity", icon: Search, description: "Vacancies should make the role, location, job type and application route easy to understand." },
-  { number: "02", title: "Employer checks", icon: ShieldCheck, description: "Posting access requires company information to pass UKJobAlert's verification process." },
-  { number: "03", title: "Responsible discovery", icon: BadgeCheck, description: "Verification adds context, while job seekers are still encouraged to assess every opportunity carefully." },
+  { number: "01", title: "Clarity", icon: Search, description: "Role, place, job type and how to apply, easy to see." },
+  { number: "02", title: "Employer checks", icon: ShieldCheck, description: "No posting until the company's details pass our check." },
+  { number: "03", title: "Careful discovery", icon: BadgeCheck, description: "A check adds context, but still check every job yourself." },
 ];
 
 export default function AboutPage() {
@@ -16,8 +16,8 @@ export default function AboutPage() {
       <section className={styles.hero}>
         <div className={styles.container}>
           <span className={styles.eyebrow}>ABOUT UKJOBALERT</span>
-          <h1>Built for a UK job search <em>that feels easier to trust.</em></h1>
-          <p>UKJobAlert is a completely free job-discovery and job-posting platform focused on clear vacancy information, practical employer checks and direct application routes.</p>
+          <h1>Job hunting's hard enough. <em>Finding the job shouldn't be.</em></h1>
+          <p>UKJobAlert is free — for job seekers and for verified UK employers. We show clear vacancy details, check employers, and link you straight to how to apply.</p>
           <div className={styles.heroActions}>
             <Link href="/jobs" className={styles.primaryButton}>Explore jobs <ArrowRight /></Link>
             <Link href="/employer" className={styles.outlineButton}>For employers <ArrowRight /></Link>
@@ -28,19 +28,19 @@ export default function AboutPage() {
       <section className={styles.content}>
         <div className={styles.container}>
           <div className={styles.freeGrid}>
-            <article className={styles.freeCard}><Search /><span>FOR JOB SEEKERS</span><h2>100% Free Job Hunting</h2><p>Search vacancies, explore opportunities and follow employers' application routes without paying UKJobAlert a fee.</p><Link href="/jobs">Browse free jobs <ArrowRight /></Link></article>
-            <article className={styles.freeCard}><BriefcaseBusiness /><span>FOR VERIFIED EMPLOYERS</span><h2>100% Free Job Posting</h2><p>Eligible verified UK employers can publish and manage vacancies for free. No job-posting fees or paid subscription required.</p><Link href="/post-job">Post a free job <ArrowRight /></Link></article>
+            <article className={styles.freeCard}><Search /><span>FOR JOB SEEKERS</span><h2>100% Free Job Hunting</h2><p>Search, check the details, and apply through the employer's own route. You don't pay us anything.</p><Link href="/jobs">Browse free jobs <ArrowRight /></Link></article>
+            <article className={styles.freeCard}><BriefcaseBusiness /><span>FOR VERIFIED EMPLOYERS</span><h2>100% Free Job Posting</h2><p>If you're a verified UK employer, you can post and manage vacancies free. No posting fee, no subscription.</p><Link href="/post-job">Post a free job <ArrowRight /></Link></article>
           </div>
 
           <section className={styles.principle}>
             <span className={styles.eyebrowDark}>THE PRINCIPLE</span>
-            <h2>Useful job information should be easy to find, easy to understand and connected to a clear way to apply.</h2>
-            <p>That principle shapes how vacancies are presented and how employer posting access is handled.</p>
+            <h2>Useful job info should be easy to find, easy to understand, and come with a clear way to apply.</h2>
+            <p>That's how we present every vacancy.</p>
           </section>
 
           <section className={styles.story}>
-            <div><span className={styles.eyebrowDark}>WHY WE EXIST</span><h2>Job hunting already takes effort. <span>The platform should not add confusion.</span></h2></div>
-            <div><p>People looking for work need the essentials quickly: what the role is, where it is, what kind of work it offers and how to apply.</p><p>Employers need a straightforward, free way to publish genuine opportunities without turning a vacancy into a marketing page. UKJobAlert is being built around those two needs.</p><p>We prioritise structured job details, employer-account checks and a focused application journey over unnecessary features or distractions.</p></div>
+            <div><span className={styles.eyebrowDark}>WHY WE EXIST</span><h2>Job hunting takes effort. <span>The site shouldn't add confusion.</span></h2></div>
+            <div><p>You need the basics fast: what the job is, where it is, what hours it offers, and how to apply.</p><p>Employers need a simple, free way to post real jobs without turning a listing into an advert. That's what we're building.</p> </div>
           </section>
 
           <section className={styles.focus}>
@@ -49,17 +49,17 @@ export default function AboutPage() {
           </section>
 
           <section className={styles.verification}>
-            <div><span className={styles.eyebrow}>EMPLOYER VERIFICATION</span><h2>An extra check before an employer starts posting.</h2><p>Employer accounts must provide company information before job-posting access is enabled. Relevant details can be checked against publicly available Companies House information, with some cases requiring additional review.</p><p className={styles.disclaimer}>Verification confirms specified information at the time of the check. It does not constitute an endorsement or guarantee of an employer, vacancy or employment outcome.</p><Link href="/employer/verification">Read the employer verification process <ArrowRight /></Link></div>
+            <div><span className={styles.eyebrow}>EMPLOYER VERIFICATION</span><h2>An extra check before an employer can post.</h2><p>They have to give company details first. We check them against public Companies House records, and some need a closer look.</p><p className={styles.disclaimer}>A check confirms the details at the time — it doesn't guarantee the job or the outcome.</p><Link href="/employer/verification">Read the employer verification process <ArrowRight /></Link></div>
             <div className={styles.verifyIcon}><ShieldCheck /></div>
           </section>
 
           <div className={styles.audienceGrid}>
-            <article><UsersRound /><h2>For job seekers</h2><h3>A focused place to discover current vacancies.</h3><p>Search roles, review the important details and follow the employer's stated application route when the opportunity fits. Job hunting on UKJobAlert is free.</p><Link href="/jobs">Browse jobs <ArrowRight /></Link></article>
-            <article><BriefcaseBusiness /><h2>For employers</h2><h3>A structured, free way to publish and manage vacancies.</h3><p>Complete the required company checks, create clear listings and manage published jobs through your employer account without posting fees.</p><Link href="/employer">Employer information <ArrowRight /></Link></article>
+            <article><UsersRound /><h2>For job seekers</h2><h3>A focused place to find live vacancies.</h3><p>Search roles, check the important details, and follow the employer's application route when it fits. Job hunting here is free.</p><Link href="/jobs">Browse jobs <ArrowRight /></Link></article>
+            <article><BriefcaseBusiness /><h2>For employers</h2><h3>A simple, free way to publish and manage vacancies.</h3><p>Pass the company checks, write clear listings, and manage live jobs from your employer account. No posting fees.</p><Link href="/employer">Employer information <ArrowRight /></Link></article>
           </div>
 
           <section className={styles.bottomCta}><div><span className={styles.eyebrowDark}>CURRENT VACANCIES</span><h2>See what employers are hiring for now.</h2><p>Explore UK opportunities from employers using the platform.</p></div><Link href="/jobs" className={styles.primaryButton}>Find jobs <ArrowRight /></Link></section>
-          <div className={styles.note}><CheckCircle2 /><span>Free access does not remove the need to check individual job details carefully.</span><Link href="/faq"><CircleHelp /> FAQ</Link></div>
+          <div className={styles.note}><CheckCircle2 /><span>Free access doesn't remove the need to check each job's details carefully.</span><Link href="/faq"><CircleHelp /> FAQ</Link></div>
         </div>
       </section>
     </main>
