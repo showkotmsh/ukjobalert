@@ -178,4 +178,4 @@
     margin-left: 0;
   }
 }
-@media (min-width:701px){.grow-home .gh-premium-hero{min-height:0}} /* Desktop hero gap fix: H1 is now 64px/1.05, so hero content is about 100px shorter; the old 440px min-height forced about 90px of empty hero below the search box (bottom:-32px). min-height:0 lets the desktop hero size to its content. Mobile unchanged, already min-height:0. */
+@media (min-width:701px){.grow-home .gh-premium-hero{min-height:0}} @media(max-width:700px){.grow-home .grow-title-break{display:none}} /* Desktop hero gap fix: H1 is now 64px/1.05, so hero content is about 100px shorter; the old 440px min-height forced about 90px of empty hero below the search box (bottom:-32px). min-height:0 lets the desktop hero size to its content. Mobile unchanged, already min-height:0. */
