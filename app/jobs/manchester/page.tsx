@@ -10,7 +10,8 @@ export const metadata = pageMetadata(
 export default function ManchesterJobsPage() {
   return (
     <SeoJobResults
-      mode="remote" emptyTitle="No Manchester vacancies listed right now"
+      mode="manchester"
+      emptyTitle="No Manchester vacancies listed right now"
       eyebrow="Jobs in Manchester"
       title="Jobs in Manchester"
       description="Looking for work in Manchester? These are the Manchester roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Manchester roles."
