@@ -10,10 +10,10 @@ export const metadata = pageMetadata(
 export default function ManchesterJobsPage() {
   return (
     <SeoJobResults
-      mode="remote"
+      mode="remote" emptyTitle="No Manchester vacancies listed right now"
       eyebrow="Jobs in Manchester"
       title="Jobs in Manchester"
-      description="Browse the remote-friendly jobs currently listed on UK Job Alert that you can do from Manchester. Use the full jobs search to filter by location and find more roles based in Manchester."
+      description="Looking for work in Manchester? These are the Manchester roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Manchester roles."
     />
   );
 }
