@@ -49,7 +49,7 @@ export default async function JobsInUkForForeignersPage() {
               Jobs in the UK for foreigners
             </h1>
             <p className="mt-6 max-w-[760px] text-[17px] leading-8 text-[#5d6673]">
-              A practical starting point for international applicants looking for current UK vacancies. Search roles carefully, check every requirement and apply only through the employer’s stated application route.
+              A practical starting point if you're applying from outside the UK. Search carefully, check every requirement, and apply only through the employer’s own application route.
             </p>
           </div>
         </header>
@@ -58,7 +58,7 @@ export default async function JobsInUkForForeignersPage() {
           <section className="border-l-4 border-[#d71920] bg-white p-7 sm:p-8">
             <h2 className="text-[24px] font-bold tracking-[-.6px] text-[#07182d]">Start with suitable vacancies</h2>
             <p className="mt-4 text-[15px] leading-7 text-[#475467]">
-              Use clear search terms for your occupation, location and experience. A vacancy may have specific right-to-work, qualification, registration or language requirements, so read the full job description before applying.
+              Search by job, place and experience. A role may need specific right-to-work, qualifications, registration or language skills — read the full listing first.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/jobs/visa-sponsorship" className="inline-flex min-h-[44px] items-center gap-2 bg-[#ff9f1c] px-5 text-[13px] font-extrabold text-[#10203a] transition hover:bg-[#f28c00]">
@@ -71,15 +71,15 @@ export default async function JobsInUkForForeignersPage() {
           </section>
 
           <section className="mt-10 grid gap-5 sm:grid-cols-3">
-            <GuideCard icon={FileSearch} title="Read the full listing" text="Confirm the location, job type, skills and application instructions before spending time on an application." />
-            <GuideCard icon={ShieldCheck} title="Check the employer" text="Review the company details and use only the application email or website shown on the vacancy." />
-            <GuideCard icon={BriefcaseBusiness} title="Apply carefully" text="Keep your CV relevant to the role and never pay a fee to secure a job or interview." />
+            <GuideCard icon={FileSearch} title="Read the full listing" text="Confirm the place, job type, skills and how to apply before you spend time on an application." />
+            <GuideCard icon={ShieldCheck} title="Check the employer" text="Look at the company details and use only the application email or website shown on the listing." />
+            <GuideCard icon={BriefcaseBusiness} title="Apply carefully" text="Keep your CV relevant to the role and never pay a fee to get a job or an interview." />
           </section>
 
           <section className="mt-12 border-t border-[#dfe3e8] pt-10">
             <h2 className="text-[27px] font-bold tracking-[-.7px] text-[#07182d]">About visa sponsorship</h2>
             <p className="mt-4 text-[15px] leading-7 text-[#475467]">
-              A visa-sponsorship label on UKJobAlert means the employer has indicated that sponsorship may be available for that vacancy. It is not a guarantee of eligibility, sponsorship, an offer of employment or an immigration outcome. Confirm all details directly with the employer and use official UK government guidance for immigration rules.
+              A visa-sponsorship label means the employer has said sponsorship may be available for that role. It's not a guarantee — of eligibility, sponsorship, a job offer or an immigration outcome. Confirm everything with the employer and check official UK government guidance on immigration rules.
             </p>
           </section>
         </div>
