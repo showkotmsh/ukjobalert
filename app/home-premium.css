@@ -5,7 +5,7 @@
 .grow-home .gh-premium-hero>picture{display:block}
 .grow-home .gh-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}.grow-home .gh-premium-hero-overlay{display:block;position:absolute;inset:0;background:linear-gradient(90deg,#001a49ee,transparent 75%);pointer-events:none}
 .grow-home .gh-premium-hero-content{position:relative;z-index:1;padding-top:24px;padding-bottom:62px}
-.grow-home .grow-title{margin:0;font-size:clamp(64px,6.8vw,102px);font-weight:700;line-height:.83;letter-spacing:-5px;color:#fff}
+.grow-home .grow-title{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:clamp(44px,4.8vw,64px);font-weight:700;line-height:1.05;letter-spacing:-0.02em;color:#fff}
 .grow-home .grow-title span{color:#f00025}
 .grow-post-cta{display:inline-flex;margin-top:14px;padding:8px 16px;background:#fa0025;color:white;font-size:clamp(20px,2.4vw,36px);font-weight:900;line-height:1.1;letter-spacing:-.8px}
 .grow-home .grow-subtitle{margin:8px 0 0;color:#fff;font-size:clamp(18px,2vw,28px);font-weight:700}
@@ -51,7 +51,7 @@
 @media(prefers-reduced-motion:reduce){.grow-home *{transition:none!important;animation:none!important}}
 
 /* All hero and card selectors are now independent of the legacy theme. */
-.grow-home .grow-title{font-family:"Arial Black",Arial,Helvetica,sans-serif;font-weight:700;text-shadow:none;max-width:none}
+.grow-home .grow-title{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;text-shadow:none;max-width:none}
 .grow-home .grow-title span::after{content:none}
 .grow-home .gh-reference-category-card{height:124px;background-image:none;justify-content:center;display:flex;flex-direction:column;align-items:center;overflow:visible}
 .grow-home .gh-reference-category-card::after{content:none}
@@ -70,7 +70,7 @@
 .grow-home .gh-premium-search-field input::placeholder{color:#5d6e86;opacity:1}
 .grow-home .gh-reference-category-card:hover{box-shadow:0 6px 18px #001a450d}
 .grow-home .gh-reference-category-icon{flex:none}
-@media(min-width:1500px){.grow-home .grow-title{font-size:102px}}
+@media(min-width:1500px){.grow-home .grow-title{font-size:clamp(44px,4.8vw,64px)}}
 @media(max-width:700px){.grow-home .gh-hero-image{object-position:62% center}.grow-home .gh-premium-hero-overlay{background:linear-gradient(90deg,#001a49f2,#001a4977)}.grow-home .gh-reference-category-card{height:128px}.grow-home .gh-reference-category-icon svg{width:32px;height:32px}}
 
 .grow-footer-post{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:#f00025;color:white;border-radius:6px;font-size:14px;font-weight:600}.grow-footer-post:hover{background:#c8102e}
