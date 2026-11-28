@@ -10,7 +10,8 @@ export const metadata = pageMetadata(
 export default function LondonJobsPage() {
   return (
     <SeoJobResults
-      mode="remote" emptyTitle="No London vacancies listed right now"
+      mode="london"
+      emptyTitle="No London vacancies listed right now"
       eyebrow="Jobs in London"
       title="Jobs in London"
       description="Looking for work in London? These are the London roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more London roles."
