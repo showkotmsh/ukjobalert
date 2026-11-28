@@ -167,7 +167,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
         <div className="gh-premium-hero-overlay" />
 
         <div className="container gh-premium-hero-content">
-          <h1 className="grow-title">Find UK Jobs from Verified Employers</h1>
+          <h1 className="grow-title">Find UK Jobs from<br className="grow-title-break" />Verified Employers</h1>
           <Link href="/post-job" className="grow-post-cta">POST JOBS FOR FREE</Link>
           <p className="grow-subtitle">Free UK jobs from employers we've checked on Companies House. Search by role, place or job type — full-time, part-time or remote — and apply free.</p>
 
