@@ -8,36 +8,36 @@
 .grow-home .grow-title{margin:0;font-family:var(--font-inter),system-ui,sans-serif;font-size:clamp(44px,4.8vw,64px);font-weight:700;line-height:1.05;letter-spacing:-0.02em;color:#fff}
 .grow-home .grow-title span{color:var(--uk-red)}
 .grow-post-cta{display:inline-flex;margin-top:14px;padding:12px 20px;background:var(--uk-red);color:white;font-size:clamp(20px,2.4vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.8px}
-.grow-home .grow-subtitle{margin:8px 0 0;color:#fff;font-size:clamp(18px,2vw,28px);font-weight:700}
+.grow-home .grow-subtitle{margin:8px 0 0;color:#fff;font-size:clamp(16px,1.6vw,20px);font-weight:500;line-height:1.55;max-width:640px}
 .grow-home .gh-premium-search-box{position:absolute;left:0;right:0;bottom:-32px;width:100%;margin:0;min-height:76px;padding:12px 20px;display:grid;grid-template-columns:1.4fr 1fr 1.2fr .85fr;gap:0;border:1px solid #e9edf3;border-radius:8px;background:white;box-shadow:0 8px 20px #001e4a1a}
 .grow-home .gh-premium-search-field{height:48px;min-width:0;padding:0 18px;border-right:1px solid #edf0f5;background:white;border-radius:0;display:flex;align-items:center;gap:10px}
 .grow-home .gh-premium-search-field svg{width:20px;height:20px;flex-shrink:0;color:#05205b}
 .grow-home .gh-premium-search-field input,.grow-home .gh-premium-search-field select{width:100%;min-width:0;border:0;background:transparent;color:#485062;outline-offset:4px;font-size:13px}
 .grow-home .gh-premium-location-detect{position:static;transform:none;flex-shrink:0}
 .grow-home .gh-premium-search-button{height:48px;min-height:48px;margin-left:16px;background:var(--uk-red);border-radius:6px;display:flex;justify-content:center;align-items:center;gap:10px;color:white;font-size:14px}
-.grow-home .section{padding:26px 0}
+.grow-home .section{padding:48px 0}
 .grow-home .gh-categories-section{padding-top:64px}
 .grow-section-heading,.grow-home .local-jobs-title,.grow-home .gh-featured-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;text-align:left}
-.grow-home h2{margin:0;color:#061e53;font-size:24px;font-weight:800;letter-spacing:-.6px}
+.grow-home h2{margin:0;color:#061e53;font-size:28px;font-weight:700;letter-spacing:-0.02em}
 .grow-section-heading>a,.grow-home .local-jobs-title>a,.grow-home .gh-featured-all-link{display:flex;align-items:center;gap:12px;color:#0065ee;font-size:13px;font-weight:500}
 .grow-section-heading>a svg,.grow-home .local-jobs-title>a svg{width:16px;height:16px}
 .grow-home .gh-reference-category-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
-.grow-home .gh-reference-category-card{min-height:124px;padding:16px 6px 12px;border:1px solid #e1e7ef;border-radius:6px;box-shadow:none;text-align:center;background:white;transition:transform .2s,border-color .2s}
-.grow-home .gh-reference-category-card:hover{transform:translateY(-4px);border-color:#0a57b9}
+.grow-home .gh-reference-category-card{min-height:124px;padding:16px 6px 12px;border:1px solid #e1e7ef;border-radius:10px;box-shadow:0 1px 2px rgba(6,30,83,.06);text-align:center;background:white;transition:transform .2s,border-color .2s,box-shadow .2s}
+.grow-home .gh-reference-category-card:hover{transform:translateY(-2px);border-color:#0a57b9}
 .grow-home .gh-reference-category-icon{margin:0 auto 12px;width:36px;height:36px;display:grid;place-items:center;background:transparent;color:#062966}
 .grow-home .gh-reference-category-icon svg{width:34px;height:34px}
 .grow-home .gh-reference-category-card h3{margin:0;font-size:11px;font-weight:600;line-height:1.35;color:#061e53}
 .grow-home .gh-reference-category-card p{margin:4px 0 0;font-size:11px;color:#6b82a5}
 .grow-home .gh-local-jobs{background:#f0f7fc;padding:20px 0}
 .grow-home .gh-local-city-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
-.grow-home .gh-local-city-card{height:108px;min-height:108px;border-radius:6px;background-position:center;background-size:cover;overflow:hidden;position:relative}
+.grow-home .gh-local-city-card{height:108px;min-height:108px;border:1px solid #e1e7ef;border-radius:10px;box-shadow:0 1px 2px rgba(6,30,83,.06);background-position:center;background-size:cover;overflow:hidden;position:relative}
 .grow-home .gh-local-city-overlay{position:absolute;inset:0;background:linear-gradient(transparent 15%,#001a45d9)}
 .grow-home .gh-local-city-content{position:absolute;left:13px;bottom:12px;z-index:1;color:white}
 .grow-home .gh-local-city-content h3{display:flex;align-items:center;gap:5px;margin:0;font-size:13px;font-weight:700}
 .grow-home .gh-local-city-content h3 svg{width:16px;height:16px}
 .grow-home .gh-local-city-content p{margin:3px 0 0;font-size:10px;color:white}
 .grow-home .gh-featured-job-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.grow-home .gh-featured-job-card{padding:18px;display:flex;align-items:flex-start;gap:14px;min-height:142px;border:1px solid #e1e7ef;border-radius:7px;background:white;box-shadow:none;overflow:hidden}
+.grow-home .gh-featured-job-card{padding:18px;display:flex;align-items:flex-start;gap:14px;min-height:142px;border:1px solid #e1e7ef;border-radius:10px;background:white;box-shadow:0 1px 2px rgba(6,30,83,.06);overflow:hidden}
 .grow-home .gh-featured-company-logo{width:46px;height:46px;min-width:46px;border:1px solid #edf0f5;border-radius:6px;color:#123673;background:#f5f8ff;font-size:15px}
 .grow-home .gh-featured-job-content{min-width:0}.grow-home .gh-featured-job-content h3{font-size:14px;line-height:1.4;margin:4px 0 6px}
 .grow-home .gh-featured-job-type{font-size:10px;color:#c8102e;background:#fff0f3;padding:2px 5px}
@@ -47,7 +47,7 @@
 .grow-home .how{background:#f8faff;padding:48px 0}.grow-home .how .section-title{margin-bottom:30px}
 .grow-home a:focus-visible,.grow-home button:focus-visible{outline:3px solid #1975ee;outline-offset:4px}
 @media(max-width:1100px){.grow-home .gh-reference-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grow-home .gh-featured-job-list{grid-template-columns:repeat(2,minmax(0,1fr))}.grow-home .gh-local-city-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grow-home .gh-premium-search-box{grid-template-columns:1.2fr 1fr 1fr .9fr;padding:10px}.grow-home .gh-premium-search-field{padding:0 10px}}
-@media(max-width:700px){.grow-home .container{width:calc(100% - 32px)}.grow-home .gh-premium-hero{min-height:0;background-position:62% center}.grow-home .gh-premium-hero-content{padding-top:36px;padding-bottom:24px}.grow-home .grow-title{font-size:68px;letter-spacing:-3px;font-weight:700}.grow-post-cta{font-size:22px;padding:9px 11px}.grow-home .grow-subtitle{font-size:17px}.grow-home .gh-premium-search-box{position:relative;bottom:auto;margin-top:28px;grid-template-columns:1fr;padding:10px;gap:6px}.grow-home .gh-premium-search-field{border-right:0;border-bottom:1px solid #edf0f5;height:48px}.grow-home .gh-premium-search-button{margin:0;width:100%}.grow-home .gh-categories-section{padding-top:26px}.grow-home h2{font-size:20px}.grow-section-heading>a,.grow-home .local-jobs-title>a,.grow-home .gh-featured-all-link{font-size:11px;gap:5px}.grow-home .gh-reference-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grow-home .gh-reference-category-card h3{font-size:12px}.grow-home .gh-reference-category-card p{font-size:11px}.grow-home .gh-local-city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grow-home .gh-featured-job-list{grid-template-columns:1fr}.grow-home .gh-local-city-card{height:118px}.grow-home .gh-featured-job-card{min-height:132px}.grow-home .section-title{text-align:center}}
+@media(max-width:700px){.grow-home .container{width:calc(100% - 32px)}.grow-home .gh-premium-hero{min-height:0;background-position:62% center}.grow-home .gh-premium-hero-content{padding-top:36px;padding-bottom:24px}.grow-home .grow-title{font-size:68px;letter-spacing:-3px;font-weight:700}.grow-post-cta{font-size:22px;padding:9px 11px}.grow-home .grow-subtitle{font-size:17px}.grow-home .gh-premium-search-box{position:relative;bottom:auto;margin-top:28px;grid-template-columns:1fr;padding:10px;gap:6px}.grow-home .gh-premium-search-field{border-right:0;border-bottom:1px solid #edf0f5;height:48px}.grow-home .gh-premium-search-button{margin:0;width:100%}.grow-home .gh-categories-section{padding-top:26px}.grow-home h2{font-size:20px}.grow-section-heading>a,.grow-home .local-jobs-title>a,.grow-home .gh-featured-all-link{font-size:11px;gap:5px}.grow-home .gh-reference-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grow-home .gh-reference-category-card h3{font-size:12px}.grow-home .gh-reference-category-card p{font-size:11px}.grow-home .gh-local-city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grow-home .gh-featured-job-list{grid-template-columns:1fr}.grow-home .gh-local-city-card{height:118px}.grow-home .gh-featured-job-card{min-height:132px}.grow-home .section-title{text-align:center}.grow-home .section{padding:32px 0}}
 @media(prefers-reduced-motion:reduce){.grow-home *{transition:none!important;animation:none!important}}
 
 /* All hero and card selectors are now independent of the legacy theme. */
@@ -63,12 +63,14 @@
 .grow-home .gh-local-city-card{display:block}
 .grow-home .gh-urgent-ribbon{position:absolute;right:0;top:0;background:#c8102e;color:white;padding:3px 8px;font-size:9px}
 .grow-home .gh-featured-job-card{position:relative}
+.grow-home .gh-reference-category-card,.grow-home .gh-featured-job-card,.grow-home .gh-local-city-card{border:1px solid #e1e7ef;border-radius:10px;box-shadow:0 1px 2px rgba(6,30,83,.06)}
+.grow-home .gh-reference-category-card:hover,.grow-home .gh-featured-job-card:hover,.grow-home .gh-local-city-card:hover{transform:translateY(-2px);border-color:#0a57b9;box-shadow:0 8px 20px rgba(0,26,73,.10)}
 .grow-home .gh-local-city-card:focus-visible{outline-offset:4px}
 .grow-home .gh-premium-search-button svg{width:18px;height:18px}
 .grow-home .gh-premium-location-detect{border:0;background:transparent;display:grid;place-items:center;padding:4px}
 .grow-home .gh-premium-search-field input{height:100%}
 .grow-home .gh-premium-search-field input::placeholder{color:#5d6e86;opacity:1}
-.grow-home .gh-reference-category-card:hover{box-shadow:0 6px 18px #001a450d}
+.grow-home .gh-reference-category-card:hover{box-shadow:0 8px 20px rgba(0,26,73,.10)}
 .grow-home .gh-reference-category-icon{flex:none}
 @media(min-width:1500px){.grow-home .grow-title{font-size:clamp(44px,4.8vw,64px)}}
 @media(max-width:700px){.grow-home .gh-hero-image{object-position:62% center}.grow-home .gh-premium-hero-overlay{background:linear-gradient(90deg,#001a49f2,#001a4977)}.grow-home .gh-reference-category-card{height:128px}.grow-home .gh-reference-category-icon svg{width:32px;height:32px}}
@@ -85,7 +87,7 @@
  .grow-home .grow-title .grow-title-team{color:#fff}
  .grow-home .grow-title .grow-title-dot{color:var(--uk-red)}
  .grow-home .grow-post-cta{position:static;width:auto;height:auto;display:inline-flex;margin-top:14px;padding:10px 16px;background:var(--uk-red);color:#fff;font-size:18px;line-height:1.2;letter-spacing:0;text-align:left}
- .grow-home .grow-subtitle{position:static;margin:10px 0 0;color:#fff;font-size:16px;font-weight:700;line-height:1.4}
+ .grow-home .grow-subtitle{position:static;margin:10px 0 0;color:#fff;font-size:16px;font-weight:500;line-height:1.4}
  .grow-home .gh-premium-search-box{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin:6px 0 0;padding:10px;grid-template-columns:1fr}
 }
 
