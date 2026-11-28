@@ -16,6 +16,7 @@ import {
   PenTool,
   RadioTower,
   Search,
+     ShieldCheck,
   TrendingUp,
   Trophy,
   UserRoundSearch,
@@ -289,7 +290,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
           </div>
 
           {jobsLoading && <p style={{padding:"24px 0",color:"#667085"}}>Loading current vacancies…</p>}
-          {!jobsLoading && !loadError && jobs.length === 0 && <p style={{padding:"24px 0",color:"#667085"}}>No vacancies are currently displayed here. Browse jobs for the latest listings.</p>}
+          {!jobsLoading && !loadError && jobs.length === 0 && (<div className="border border-[#dfe3e8] bg-white px-7 py-16 text-center"><BriefcaseBusiness className="mx-auto h-7 w-7 text-[#667085]" /><h2 className="mt-5 text-[20px] font-bold text-[#07182d]">No vacancies listed right now</h2><p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#667085]">New verified employer vacancies are added as they're published.</p><Link href="/jobs" className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white transition hover:bg-[#A50D26]">Browse all jobs</Link></div>)}
           <div className="gh-featured-job-list">
             {jobs.map((job) => (
               <Link href={`/jobs/${job.slug}`} className="gh-featured-job-card" key={job.id}>
@@ -303,7 +304,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
                   <span className="gh-featured-job-type">{job.type}</span>
 
                   <h3>
-                    {job.title}
+                    {job.title} <ShieldCheck className="h-[14px] w-[14px] shrink-0 text-[#0b6b4b]" title="Verified employer" /> <span className="inline-flex items-center border border-[#dbe4ed] bg-[#f6faf8] px-2 py-0.5 text-[11px] font-bold text-[#0b6b4b]">Verified</span>
                     {job.featured && <span className="featured-star">★</span>}
                   </h3>
 

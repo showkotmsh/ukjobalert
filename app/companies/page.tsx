@@ -246,11 +246,11 @@ export default function CompaniesPage() {
               </div>
 
               {filtered.length === 0 && (
-                <div className={styles.empty}>
-                  <Building2 />
-                  <h3>No employers found</h3>
-                  <p>Try a different company name, place or industry.</p>
-                  <button onClick={reset}>Reset Filters</button>
+                <div className="border border-[#dfe3e8] bg-white px-7 py-16 text-center">
+                  <BriefcaseBusiness className="mx-auto h-7 w-7 text-[#667085]" />
+                  <h3 className="mt-5 text-[20px] font-bold text-[#07182d]">No employers found</h3>
+                  <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#667085]">Try a different company name, place or industry.</p>
+                  <button onClick={reset} className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white transition hover:bg-[#A50D26]">Reset Filters</button>
                 </div>
               )}
 

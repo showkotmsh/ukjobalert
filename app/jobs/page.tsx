@@ -214,11 +214,11 @@ export default async function JobsPage({ searchParams }: Props) {
                   </article>
                 ))}
                 {(loadError || filtered.length === 0) && (
-                  <div className={styles.empty}>
-                    <Search />
-                    <h3>{loadError ? "Unable to load jobs right now" : "No jobs found"}</h3>
-                    <p>{loadError ? "Please refresh or try again shortly." : "Try different keywords or filters."}</p>
-                    <Link href="/jobs" style={{ display: "inline-block", marginTop: 18, color: "#c8102e", fontWeight: 600 }}>Reset Filters</Link>
+                  <div className="border border-[#dfe3e8] bg-white px-7 py-16 text-center">
+                    <BriefcaseBusiness className="mx-auto h-7 w-7 text-[#667085]" />
+                    <h3 className="mt-5 text-[20px] font-bold text-[#07182d]">{loadError ? "Unable to load jobs right now" : "No jobs found"}</h3>
+                    <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#667085]">{loadError ? "Please refresh or try again shortly." : "Try different keywords or filters."}</p>
+                    <Link href="/jobs" className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white transition hover:bg-[#A50D26]">Reset Filters</Link>
                   </div>
                 )}
               </div>
