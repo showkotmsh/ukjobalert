@@ -103,9 +103,7 @@ export default function CompaniesPage() {
               <h1>UK Companies and Employer Profiles</h1>
               <p>Find UK employers, see where they're based, and check their open roles.</p>
             </div>
-            <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link><span>/</span><strong>Employers</strong>
-            </div>
+            
           </div>
         </div>
       </section>
