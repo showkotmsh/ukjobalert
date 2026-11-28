@@ -10,10 +10,10 @@ export const metadata = pageMetadata(
 export default function BirminghamJobsPage() {
   return (
     <SeoJobResults
-      mode="remote"
+      mode="remote" emptyTitle="No Birmingham vacancies listed right now"
       eyebrow="Jobs in Birmingham"
       title="Jobs in Birmingham"
-      description="Browse the remote-friendly jobs currently listed on UK Job Alert that you can do from Birmingham. Use the full jobs search to filter by location and find more roles based in Birmingham."
+      description="Looking for work in Birmingham? These are the Birmingham roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Birmingham roles."
     />
   );
 }
