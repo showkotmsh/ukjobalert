@@ -124,7 +124,7 @@ export default async function SeoJobResults({
 
       <section className="border-b border-[#dfe3e8] bg-[#fbfbfa]">
         <div className="mx-auto max-w-[1280px] px-6 py-14 md:px-10 md:py-20 xl:px-12">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#d71920]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--uk-red)]">
             {eyebrow}
           </p>
           <h1 className="mt-4 max-w-[860px] text-[42px] font-bold leading-[1.04] tracking-[-1.8px] text-[#07182d] sm:text-[54px]">
@@ -139,7 +139,7 @@ export default async function SeoJobResults({
       <section className="mx-auto max-w-[1280px] px-6 py-12 md:px-10 lg:py-16 xl:px-12">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#cfd5dc] pb-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#d71920]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--uk-red)]">
               Current vacancies
             </p>
             <h2 className="mt-2 text-[30px] font-bold tracking-[-1px] text-[#07182d]">
@@ -165,7 +165,7 @@ export default async function SeoJobResults({
             </p>
             <Link
               href="/jobs"
-              className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#ff9f1c] px-5 text-[13px] font-extrabold text-[#10203a] transition hover:bg-[#f28c00]"
+              className="mt-7 inline-flex min-h-[44px] items-center justify-center bg-[#C8102E] px-5 text-[13px] font-extrabold text-white transition hover:bg-[#A50D26]"
             >
               Search all UK jobs
             </Link>
@@ -192,7 +192,7 @@ export default async function SeoJobResults({
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-[19px] font-bold tracking-[-0.35px] text-[#07182d] group-hover:text-[#d71920]">
+                    <h3 className="text-[19px] font-bold tracking-[-0.35px] text-[#07182d] group-hover:text-[var(--uk-red)]">
                       {job.title}
                     </h3>
                     <ShieldCheck className="h-4 w-4 shrink-0 text-[#0b6b4b]" />

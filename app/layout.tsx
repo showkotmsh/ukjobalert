@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import GlobalNavigationLoader from "@/components/GlobalNavigationLoader";
-import { Roboto } from "next/font/google";
+import { Inter, Roboto } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import WhatsAppChat from "@/components/whatsapp-chat";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
@@ -12,6 +12,13 @@ const roboto = Roboto({
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
   variable: "--font-roboto",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={roboto.variable}>
+      <body className={`${roboto.variable} ${inter.variable}`>
         <Suspense fallback={null}><GlobalNavigationLoader /></Suspense>
         <SiteHeader />
         {children}
