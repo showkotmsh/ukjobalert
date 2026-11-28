@@ -5,18 +5,18 @@ import styles from "./page.module.css";
 export default function Page() {
   return <main className={styles.page}>
     <section className={styles.hero}><div className={styles.container}>
-      <span>TRUST & SAFETY</span><h1>Security & Privacy</h1><p>How UKJobAlert approaches account security, employer verification and safer recruitment.</p>
+      <span>TRUST & SAFETY</span><h1>Security & Privacy</h1><p>How we keep accounts safe, check employers, and help you spot risky recruitment.</p>
     </div></section>
     <section className={styles.content}><div className={styles.container}>
       <div className={styles.layout}>
         <aside className={styles.side}><strong>On this page</strong><a href="#approach">Security Approach</a><a href="#verification">Employer Verification</a><a href="#accounts">Account Safety</a><a href="#jobseekers">Job Seeker Safety</a><a href="#privacy">Privacy by Feature</a><a href="#report">Report a Concern</a></aside>
         <article className={styles.article}>
-<section id="approach"><h2>1. Our Security Approach</h2><p>UKJobAlert is being designed with role-based access, employer verification and controlled job-publishing permissions. Security controls should be enforced by the production backend rather than by visual interface elements alone.</p></section>
-<section id="verification"><h2>2. Employer Verification</h2><p>Employer accounts must complete the required verification flow before job posting is unlocked. The production workflow is intended to validate the supplied UK limited company information against Companies House data and require an active company status.</p><p>A “Verified Employer” badge must only reflect the actual stored verification status; it must not be granted solely because a company name appears legitimate.</p></section>
-<section id="accounts"><h2>3. Account Safety</h2><ul><li>Use a strong, unique password for your account.</li><li>Do not share login codes, reset links or passwords.</li><li>Be cautious of messages asking for money or sensitive credentials.</li><li>Report suspicious vacancies or account activity through the appropriate support channel.</li></ul></section>
-<section id="jobseekers"><h2>4. Safety for Job Seekers</h2><p>Job seekers should verify unusual requests before providing sensitive personal or financial information. Legitimate recruitment should not require users to disclose passwords or unrelated account credentials.</p></section>
-<section id="privacy"><h2>5. Privacy by Feature</h2><p>Profile and recruitment information should only be exposed where required by the relevant feature and the user's chosen settings. Candidate contact information should be used only for legitimate recruitment purposes.</p></section>
-<section id="report"><h2>6. Reporting Security Concerns</h2><p>Visit the Contact page for available support options. Do not include passwords or login codes in a report.</p></section></article>
+<section id="approach"><h2>1. Our Security Approach</h2><p>We use role-based access, employer checks and controlled posting permissions. The real security checks run in the backend — not just in what you see on screen.</p></section>
+<section id="verification"><h2>2. Employer Verification</h2><p>Employers must finish the verification flow before they can post. That means checking the UK company details they give us against Companies House records, and the company must be active.</p><p>A “Verified Employer” badge must only reflect the actual stored verification status; it must not be granted solely because a company name appears legitimate.</p></section>
+<section id="accounts"><h2>3. Account Safety</h2><p>Keep your account safe —</p><ul><li>Use a strong, unique password.</li><li>Never share login codes, reset links or passwords.</li><li>Be wary of messages asking for money or login details.</li><li>Report suspicious jobs or account activity through the support channel.</li></ul></section>
+<section id="jobseekers"><h2>4. Safety for Job Seekers</h2><p>Check anything unusual before you share personal or financial details. Real recruitment should never ask for your passwords or unrelated account details.</p></section>
+<section id="privacy"><h2>5. Privacy by Feature</h2><p>Your profile and recruitment details should only show where a feature needs them, and only as you've chosen in your settings. Candidate contact details should only be used for real recruitment.</p></section>
+<section id="report"><h2>6. Reporting Security Concerns</h2><p>See the Contact page for support options. Don't include passwords or login codes in a report.</p></section></article>
       </div>
     </div></section>
     <footer className={styles.footer}><div className={styles.container}>© UKJobAlert · <Link href="/">Home</Link></div></footer>
