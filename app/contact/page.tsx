@@ -28,7 +28,7 @@ export default function ContactPage() {
           <div className={styles.breadcrumb}><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Contact</span></div>
           <span className={styles.eyebrow}>WE’RE HERE TO HELP</span>
           <h1>Let’s talk.</h1>
-          <p>Questions about UKJobAlert? Find help with your job search, employer account or company verification.</p>
+          <p>Got a question? Ask us about your job search, your employer account, or company verification. We'll get back to you.</p>
         </div>
       </section>
 
