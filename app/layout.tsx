@@ -47,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${roboto.variable} ${inter.variable}`>
+      <body className={`${roboto.variable} ${inter.variable}`}>
         <Suspense fallback={null}><GlobalNavigationLoader /></Suspense>
         <SiteHeader />
         {children}
