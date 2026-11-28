@@ -10,7 +10,8 @@ export const metadata = pageMetadata(
 export default function BirminghamJobsPage() {
   return (
     <SeoJobResults
-      mode="remote" emptyTitle="No Birmingham vacancies listed right now"
+      mode="birmingham"
+      emptyTitle="No Birmingham vacancies listed right now"
       eyebrow="Jobs in Birmingham"
       title="Jobs in Birmingham"
       description="Looking for work in Birmingham? These are the Birmingham roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Birmingham roles."
