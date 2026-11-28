@@ -52,8 +52,8 @@ export function validateJob(body: Record<string, unknown>) {
   const apply_url = str("apply_url", 2048);
   const apply_email = str("apply_email", 254);
   const status = str("status", 20);
-  const suppliedExpiry = str("expires_at", 10);
-  const expires_at = suppliedExpiry ? expiryTimestamp(suppliedExpiry) : defaultExpiryTimestamp();
+  const suppliedExpiry = str("expires_at", 10); const detailFromDescription = (description: string, label: string) => { const match = description.split(String.fromCharCode(10)).find((line) => line.toLowerCase().startsWith(label.toLowerCase() + ":")); return match ? match.slice(label.length + 1).trim() : ""; };
+  const expires_at = suppliedExpiry ? expiryTimestamp(suppliedExpiry) : defaultExpiryTimestamp(); const salaryAmount = (value: string) => { const cleaned = value.replace(/[^0-9.]/g, ""); if (!cleaned || cleaned.split(".").length > 2) return null; const amount = Number(cleaned); return Number.isFinite(amount) ? amount : null; };
 
   if (!title || !location || !category || !job_type || description.length < 30) {
     return { error: "Complete all required job fields (description at least 30 characters)." };
@@ -62,7 +62,7 @@ export function validateJob(body: Record<string, unknown>) {
     const contentError = jobContentError(title, description);
     if (contentError) return { error: contentError };
   }
-  if (status !== "published" && status !== "draft") return { error: "Invalid job status" };
+  if (status !== "published" && status !== "draft") return { error: "Invalid job status" }; const minSalaryText = detailFromDescription(description, "Minimum Salary"); const maxSalaryText = detailFromDescription(description, "Maximum Salary"); const minSalary = minSalaryText ? salaryAmount(minSalaryText) : null; const maxSalary = maxSalaryText ? salaryAmount(maxSalaryText) : null; if ((minSalaryText && minSalary === null) || (maxSalaryText && maxSalary === null)) return { error: "Enter minimum and maximum salary as numbers, e.g. 30000." }; if (minSalary !== null && maxSalary !== null && minSalary > maxSalary) return { error: "Minimum salary must not be more than maximum salary." };
   if (Boolean(apply_url) === Boolean(apply_email)) {
     return { error: "Provide exactly one application URL or email" };
   }
@@ -77,7 +77,7 @@ export function validateJob(body: Record<string, unknown>) {
   if (apply_email && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(apply_email)) {
     return { error: "Invalid application email" };
   }
-  if (!expires_at) return { error: "Enter a valid application end date." };
+  if (!expires_at) return { error: "Enter a valid application end date." }; const postcode = detailFromDescription(description, "Postcode"); if (postcode && !/^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}$/.test(postcode)) return { error: "Enter a valid UK postcode, e.g. M1 1AA." }; const streetAddress = detailFromDescription(description, "Street Address"); if (streetAddress.length > 180) return { error: "Street address must be under 180 characters." }; const addressRegion = detailFromDescription(description, "Address Region") || detailFromDescription(description, "County") || detailFromDescription(description, "Region"); if (addressRegion.length > 100) return { error: "County / Region must be under 100 characters." };
   if (status === "published" && new Date(expires_at).getTime() <= Date.now()) {
     return { error: "Application end date must be today or later." };
   }
