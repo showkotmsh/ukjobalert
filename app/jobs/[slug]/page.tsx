@@ -73,7 +73,7 @@ function cleanDescription(input: string) {
   );
   if (heading < 0) return text.trim();
   const tail = lines.slice(heading + 1).filter(line => line.trim());
-  const fields = /^(?:Application Deadline|Minimum Salary|Maximum Salary|Salary Type|Experience|Industry|Qualification|Career Level|Tags|Gender)\s*:/i;
+  const fields = /^(?:Application Deadline|Minimum Salary|Maximum Salary|Salary Type|Experience|Industry|Qualification|Career Level|Tags|Gender|Full Address|Street Address|Address Region|County|Region|Postcode)\s*:/i;
   // Remove only when the block is genuinely the generated metadata section.
   if (!tail.length || tail.every(line => fields.test(line.trim()))) {
     return lines.slice(0, heading).join("\n").trim();
@@ -197,15 +197,15 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
   const salaryUnit = salaryUnitMap[salaryTypeLower] || "";
   const salaryCurrencyRaw = (first(job, ["currency", "salary_currency"]) || "GBP").toUpperCase();
   const salaryCurrency = /^[A-Z]{3}$/.test(salaryCurrencyRaw) ? salaryCurrencyRaw : "GBP";
-  // The post-job form stores the job address as one free-text "Full Address" in the
-  // description (e.g. "Street, town, postcode"); there are no separate street, region or
-  // postcode fields, so only the parts actually present in that text are used below.
+  // The post-job form now stores the job address in separate "Street Address", "Address Region"
+  // and "Postcode" details in the description; "Full Address" is kept for older posts and
+  // is filled in from those fields when it is blank, so the parts actually present are used below.
   // A field is omitted from the schema when it cannot be read — nothing is invented.
   const fullAddress = detailFromDescription(description, "Full Address") || first(job, ["full_address", "street_address"]);
   const postcodeMatch = fullAddress.match(/([A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}) ?$/);
   const postalCode = (postcodeMatch?.[1]?.toUpperCase() || "") || first(job, ["postal_code", "postcode"]) || detailFromDescription(description, "Postcode");
   const addressParts = fullAddress.replace(/([A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}) ?$/, "").split(",").map((part) => part.trim()).filter(Boolean);
-  const streetAddress = addressParts.length >= 2 ? addressParts.slice(0, -1).join(", ") : first(job, ["street_address"]);
+  const streetAddress = detailFromDescription(description, "Street Address") || (addressParts.length >= 2 ? addressParts.slice(0, -1).join(", ") : first(job, ["street_address"]));
   const addressRegion = first(job, ["address_region", "region", "county"]) || detailFromDescription(description, "Address Region") || detailFromDescription(description, "County") || detailFromDescription(description, "Region");
   const salaryMax = Number((first(job, ["salary_max", "max_salary"]) || detailFromDescription(description, "Maximum Salary")).replace(/[^0-9.]/g, "")) || null;
   const companyLogoUrl = value(job.company_logo_url);
