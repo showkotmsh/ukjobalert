@@ -304,7 +304,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
                   <span className="gh-featured-job-type">{job.type}</span>
 
                   <h3>
-                    {job.title} <ShieldCheck className="h-[14px] w-[14px] shrink-0 text-[#0b6b4b]" title="Verified employer" /> <span className="inline-flex items-center border border-[#dbe4ed] bg-[#f6faf8] px-2 py-0.5 text-[11px] font-bold text-[#0b6b4b]">Verified</span>
+                    {job.title} <span title="Verified employer" className="inline-flex shrink-0"><ShieldCheck className="h-[14px] w-[14px] shrink-0 text-[#0b6b4b]" /></span> <span className="inline-flex items-center border border-[#dbe4ed] bg-[#f6faf8] px-2 py-0.5 text-[11px] font-bold text-[#0b6b4b]">Verified</span>
                     {job.featured && <span className="featured-star">★</span>}
                   </h3>
 
