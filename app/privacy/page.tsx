@@ -52,10 +52,10 @@ export default function PrivacyPage() {
                 color: "rgba(255,255,255,.72)",
               }}
             >
-              This policy explains how UKJobAlert.com
-              handles information when you create an
-              account, browse vacancies, publish jobs or
-              otherwise use the platform.
+              How we handle your information when you use UKJobAlert — as a job seeker, an employer, or a visitor.
+               
+               
+               
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6">
