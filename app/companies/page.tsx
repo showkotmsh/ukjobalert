@@ -101,7 +101,7 @@ export default function CompaniesPage() {
           <div className={styles.heroRow}>
             <div>
               <h1>UK Companies and Employer Profiles</h1>
-              <p>Find companies hiring in the UK. Review employer profiles, locations and available vacancies.</p>
+              <p>Find UK employers, see where they're based, and check their open roles.</p>
             </div>
             <div className={styles.breadcrumb}>
               <Link href="/">Home</Link><span>/</span><strong>Employers</strong>
@@ -249,7 +249,7 @@ export default function CompaniesPage() {
                 <div className={styles.empty}>
                   <Building2 />
                   <h3>No employers found</h3>
-                  <p>Try changing the company name, location or industry filter.</p>
+                  <p>Try a different company name, place or industry.</p>
                   <button onClick={reset}>Reset Filters</button>
                 </div>
               )}
