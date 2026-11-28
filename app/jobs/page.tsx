@@ -122,7 +122,7 @@ export default async function JobsPage({ searchParams }: Props) {
       <section className={styles.pageHero}>
         <div className={styles.container}>
           <div className={styles.heroRow}>
-            <div><h1>Find Jobs in the UK</h1><p>Search current UK vacancies by role, location and employment type.</p></div>
+            <div><h1>Find Jobs in the UK</h1><p>Search live UK vacancies by role, place and job type. Every listing shows pay (where given), hours and how to apply.</p></div>
             <div className={styles.breadcrumb}><Link href="/">Home</Link><span>/</span><strong>Jobs</strong></div>
           </div>
         </div>
@@ -217,7 +217,7 @@ export default async function JobsPage({ searchParams }: Props) {
                   <div className={styles.empty}>
                     <Search />
                     <h3>{loadError ? "Unable to load jobs right now" : "No jobs found"}</h3>
-                    <p>{loadError ? "Please refresh or try again shortly." : "Try changing your keywords or filters."}</p>
+                    <p>{loadError ? "Please refresh or try again shortly." : "Try different keywords or filters."}</p>
                     <Link href="/jobs" style={{ display: "inline-block", marginTop: 18, color: "#c8102e", fontWeight: 600 }}>Reset Filters</Link>
                   </div>
                 )}
@@ -250,11 +250,11 @@ export default async function JobsPage({ searchParams }: Props) {
       {!keyword && !location && !category && !type && !selected && (
         <section className={`${styles.container} ${styles.searchGuide}`} aria-labelledby="job-search-guide">
           <h2 id="job-search-guide">Find the right UK vacancy</h2>
-          <p>Use the employment type filter to find full-time or part-time jobs, and enter a town or city to narrow your search. Open each vacancy to check the duties, pay, working hours and application deadline before applying.</p>
+          <p>Use the filters to narrow it down — full-time or part-time, and a town or city. Open a listing to check the duties, pay, hours and closing date before you apply.</p>
           <h3>Looking for flexible work or employer information?</h3>
-          <p>Explore <Link href="/jobs/remote">remote jobs in the UK</Link> or compare <Link href="/companies">UK company profiles and vacancies</Link>. For sponsorship, check <Link href="/jobs/visa-sponsorship">jobs that mention visa sponsorship</Link> and read the employer’s eligibility requirements carefully.</p>
+          <p>Looking for remote work? See <Link href="/jobs/remote">remote jobs in the UK</Link>, or browse <Link href="/companies">UK company profiles</Link>. For sponsorship, check <Link href="/jobs/visa-sponsorship">jobs that mention visa sponsorship</Link> — and read the employer's requirements carefully.</p>
           <h3>How do I apply for a job?</h3>
-          <p>Read the full job description and follow the application route shown on the vacancy. Check that your experience matches the requirements and tailor your application to the role. Available vacancies change as employers publish or close their listings.</p>
+          <p>Read the full listing and follow the application link or email shown there. Check your experience fits, and tailor your CV to the role. Listings change as employers post or close roles.</p>
         </section>
       )}
     </main>
