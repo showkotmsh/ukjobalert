@@ -123,11 +123,9 @@ export default async function JobsPage({ searchParams }: Props) {
         <div className={styles.container}>
           <div className={styles.heroRow}>
             <div><h1>Find Jobs in the UK</h1><p>Search live UK vacancies by role, place and job type. Every listing shows pay (where given), hours and how to apply.</p></div>
-            <div className={styles.breadcrumb}><Link href="/">Home</Link><span>/</span><strong>Jobs</strong></div>
-          </div>
+            div>
         </div>
-      </section>
-
+      
       <section className={styles.searchSection}>
         <div className={styles.container}>
           <form className={styles.searchBar} action="/jobs" method="get">
