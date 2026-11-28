@@ -69,7 +69,7 @@ export default async function SeoJobResults({
   eyebrow,
   title,
   description,
-  mode,
+  mode, emptyTitle,
 }: SeoJobResultsProps) {
   const supabase = await createClient();
   const {
