@@ -13,7 +13,7 @@ export default function RemoteJobsPage() {
       mode="remote"
       eyebrow="Work from home opportunities"
       title="Remote jobs in the UK"
-      description="Explore current remote roles from verified UK employers. Each listing shows the employer, role details and application route so you can make an informed decision before applying."
+      description="Work-from-home roles from verified UK employers. Each listing shows the employer, the role details and how to apply, so you can decide before you apply."
     />
   );
 }
