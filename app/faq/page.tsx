@@ -16,57 +16,57 @@ const faqs = [
   {
     question: "Is UKJobAlert free for job seekers?",
     answer:
-      "Yes. Job seekers can browse current UK vacancies and use UKJobAlert's job-search features without employer verification.",
+      "Yes. You can browse UK vacancies and use the job search free — job seekers don't need employer verification.",
   },
   {
     question: "Who can post jobs on UKJobAlert?",
     answer:
-      "Only verified employer accounts can publish vacancies. Employers must complete UKJobAlert's verification requirements before job posting is enabled.",
+      "Only verified employers can post. They have to pass our company check first.",
   },
   {
     question: "How does employer verification work?",
     answer:
-      "Employers provide their registered UK limited company details. UKJobAlert checks the company information against Companies House and requires an eligible active company before automatic verification can be completed.",
+      "Employers give us their registered UK company details. We check them against Companies House, and the company has to be active.",
   },
   {
     question: "Can an unverified employer publish a job?",
     answer:
-      "No. The Post a Job area remains restricted until the employer verification requirement has been completed successfully.",
+      "No. They can't post until the check is done.",
   },
   {
     question: "How do I apply for a job?",
     answer:
-      "Open a vacancy and select the Apply action. Depending on the employer, you may be directed to an application URL or the employer's approved application method.",
+      "Open the vacancy and hit Apply. You'll go to the employer's own application link, or the way they asked for applications.",
   },
   {
     question: "Can I view my job applications?",
     answer:
-      "Yes. Sign in to your job seeker account and open your account area to view applications that are tracked through UKJobAlert.",
+      "Yes. Sign in and open your account to see the applications tracked through UKJobAlert.",
   },
   {
     question: "How can employers manage their vacancies?",
     answer:
-      "Verified employers can use the Employer Dashboard and Manage Jobs area to manage vacancies associated with their account.",
+      "Verified employers use the Employer Dashboard and Manage Jobs to look after their vacancies.",
   },
   {
     question: "How can I find jobs in a specific UK location?",
     answer:
-      "Use the job search to enter a job title or keyword together with a UK location. You can also browse available vacancies from the Jobs page.",
+      "Type a job title or keyword plus a UK place in the search. Or browse the Jobs page.",
   },
   {
     question: "Why does UKJobAlert verify employers?",
     answer:
-      "Employer verification helps improve trust on the platform by restricting job publishing to employers that have completed UKJobAlert's verification process.",
+      "So only checked employers can post. It helps keep the site trustworthy.",
   },
   {
     question: "What should I do if a vacancy looks suspicious?",
     answer:
-      "Do not send money, passwords, login codes or other sensitive information. Stop the application process and contact UKJobAlert through the Contact page with details of the vacancy.",
+      "Don't send money, passwords, login codes or other sensitive details. Stop, and tell us through the Contact page with the vacancy details.",
   },
   {
     question: "How can I contact UKJobAlert?",
     answer:
-      "Use the Contact page to send a message to UKJobAlert. Official support contact information can also be published there when available.",
+      "Use the Contact page to message us. We'll also publish official support details there when they're available.",
   },
 ];
 
@@ -205,6 +205,7 @@ export default function FAQPage() {
             id="frequently-asked-questions"
           >
             <h2>Frequently Asked Questions</h2>
+            <p>Answers to the questions we get asked most — about finding jobs, applying, employer checks and your account.</p>
 
             <div className={styles.questions}>
               {filteredFaqs.length > 0 ? (
