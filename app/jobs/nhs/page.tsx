@@ -13,7 +13,7 @@ export default function NhsJobsPage() {
       mode="visa"
       eyebrow="Healthcare jobs in the UK"
       title="NHS Jobs in the UK"
-      description="NHS employers are among the UK's largest sponsors of overseas healthcare workers. Below are the visa-sponsorship jobs currently listed on UK Job Alert. Use the full jobs search to look for NHS employers and healthcare roles."
+      description="These are the NHS and healthcare roles with visa sponsorship listed on UKJobAlert right now. Use the full jobs search to look for NHS employers and healthcare roles."
     />
   );
 }
