@@ -130,8 +130,7 @@ export default async function JobsPage({ searchParams }: Props) {
         <div className={styles.container}>
           <form className={styles.searchBar} action="/jobs" method="get">
             <label><Search aria-hidden="true" /><input name="keyword" defaultValue={keyword} placeholder="Job title, keywords or company" aria-label="Job title, keywords or company" /></label>
-            <labe
-              l className={styles.locationField}><MapPin aria-hidden="true" /><input name="location" defaultValue={location} placeholder="Location" aria-label="Location" /></label>
+            <label className={styles.locationField}><MapPin aria-hidden="true" /><input name="location" defaultValue={location} placeholder="Location" aria-label="Location" /></label>
             {category && <input type="hidden" name="category" value={category} />}
             {type && <input type="hidden" name="type" value={type} />}
             {sort === "salary" && <input type="hidden" name="sort" value="salary" />}
