@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 export default function Page() {
   return <main className={styles.page}>
     <section className={styles.hero}><div className={styles.container}>
-      <span>TERMS</span><h1>Terms of Service</h1><p>Rules and responsibilities for using UKJobAlert.</p>
+      <span>TERMS</span><h1>Terms of Service</h1><p>These are the rules for using UKJobAlert.</p>
     </div></section>
     <section className={styles.content}><div className={styles.container}>
       <div className={styles.layout}>
