@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 export default function Page() {
   return <main className={styles.page}>
     <section className={styles.hero}><div className={styles.container}>
-      <span>PRIVACY</span><h1>Privacy Policy</h1><p>How UKJobAlert handles information across job seeker and employer features.</p>
+      <span>PRIVACY</span><h1>Privacy Policy</h1><p>How we handle your information when you use UKJobAlert — as a job seeker, an employer, or a visitor.</p>
     </div></section>
     <section className={styles.content}><div className={styles.container}>
       <div className={styles.layout}>
