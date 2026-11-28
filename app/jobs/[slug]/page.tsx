@@ -190,8 +190,24 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
   const postedDate = posted ? new Date(posted) : null;
   const expires = value(job.expires_at);
   const expiresDate = expires ? new Date(expires) : null;
-  const salaryMin = Number(first(job, ["salary_min", "min_salary"]).replace(/[^0-9.]/g, "")) || null;
-  const salaryMax = Number(first(job, ["salary_max", "max_salary"]).replace(/[^0-9.]/g, "")) || null;
+  const salaryMin = Number((first(job, ["salary_min", "min_salary"]) || detailFromDescription(description, "Minimum Salary")).replace(/[^0-9.]/g, "")) || null;
+  const salaryType = detailFromDescription(description, "Salary Type") || first(job, ["salary_type", "salary_period", "pay_period"]);
+  const salaryTypeLower = salaryType.toLowerCase();
+  const salaryUnitMap: Record<string, string> = { yearly: "YEAR", monthly: "MONTH", weekly: "WEEK", daily: "DAY", hourly: "HOUR" };
+  const salaryUnit = salaryUnitMap[salaryTypeLower] || "";
+  const salaryCurrencyRaw = (first(job, ["currency", "salary_currency"]) || "GBP").toUpperCase();
+  const salaryCurrency = /^[A-Z]{3}$/.test(salaryCurrencyRaw) ? salaryCurrencyRaw : "GBP";
+  // The post-job form stores the job address as one free-text "Full Address" in the
+  // description (e.g. "Street, town, postcode"); there are no separate street, region or
+  // postcode fields, so only the parts actually present in that text are used below.
+  // A field is omitted from the schema when it cannot be read — nothing is invented.
+  const fullAddress = detailFromDescription(description, "Full Address") || first(job, ["full_address", "street_address"]);
+  const postcodeMatch = fullAddress.match(/([A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}) ?$/);
+  const postalCode = (postcodeMatch?.[1]?.toUpperCase() || "") || first(job, ["postal_code", "postcode"]) || detailFromDescription(description, "Postcode");
+  const addressParts = fullAddress.replace(/([A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}) ?$/, "").split(",").map((part) => part.trim()).filter(Boolean);
+  const streetAddress = addressParts.length >= 2 ? addressParts.slice(0, -1).join(", ") : first(job, ["street_address"]);
+  const addressRegion = first(job, ["address_region", "region", "county"]) || detailFromDescription(description, "Address Region") || detailFromDescription(description, "County") || detailFromDescription(description, "Region");
+  const salaryMax = Number((first(job, ["salary_max", "max_salary"]) || detailFromDescription(description, "Maximum Salary")).replace(/[^0-9.]/g, "")) || null;
   const companyLogoUrl = value(job.company_logo_url);
   const jobSchema = description && location && (safeUrl || safeEmail) && postedDate && !Number.isNaN(postedDate.getTime()) ? {
     "@context": "https://schema.org",
@@ -206,11 +222,14 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
       address: {
         "@type": "PostalAddress",
         ...(location ? { addressLocality: location } : {}),
+          ...(streetAddress ? { streetAddress } : {}),
+          ...(addressRegion ? { addressRegion } : {}),
+          ...(postalCode ? { postalCode } : {}),
         addressCountry: "GB",
       },
     },
     ...(schemaEmploymentType(type) ? { employmentType: schemaEmploymentType(type) } : {}),
-    ...(salaryMin && salaryMax ? { baseSalary: { "@type": "MonetaryAmount", currency: "GBP", value: { "@type": "QuantitativeValue", minValue: salaryMin, maxValue: salaryMax } } } : {}),
+    ...(salaryMin || salaryMax ? { baseSalary: { "@type": "MonetaryAmount", currency: salaryCurrency, value: { "@type": "QuantitativeValue", ...(salaryMin ? { minValue: salaryMin } : {}), ...(salaryMax ? { maxValue: salaryMax } : {}), ...(salaryMin && !salaryMax ? { value: salaryMin } : salaryMax && !salaryMin ? { value: salaryMax } : {}), ...(salaryUnit ? { unitText: salaryUnit } : {}) } } } : {}),
     identifier: { "@type": "PropertyValue", name: "UKJobAlert", value: value(job.id) || slug },
     url: `https://www.ukjobalert.com/jobs/${encodeURIComponent(slug)}`,
   } : null;
