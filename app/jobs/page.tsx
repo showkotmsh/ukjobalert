@@ -123,14 +123,15 @@ export default async function JobsPage({ searchParams }: Props) {
         <div className={styles.container}>
           <div className={styles.heroRow}>
             <div><h1>Find Jobs in the UK</h1><p>Search live UK vacancies by role, place and job type. Every listing shows pay (where given), hours and how to apply.</p></div>
-            div>
+            </div>
         </div>
       
-      <section className={styles.searchSection}>
+      </section><section className={styles.searchSection}>
         <div className={styles.container}>
           <form className={styles.searchBar} action="/jobs" method="get">
             <label><Search aria-hidden="true" /><input name="keyword" defaultValue={keyword} placeholder="Job title, keywords or company" aria-label="Job title, keywords or company" /></label>
-            <label className={styles.locationField}><MapPin aria-hidden="true" /><input name="location" defaultValue={location} placeholder="Location" aria-label="Location" /></label>
+            <labe
+              l className={styles.locationField}><MapPin aria-hidden="true" /><input name="location" defaultValue={location} placeholder="Location" aria-label="Location" /></label>
             {category && <input type="hidden" name="category" value={category} />}
             {type && <input type="hidden" name="type" value={type} />}
             {sort === "salary" && <input type="hidden" name="sort" value="salary" />}
