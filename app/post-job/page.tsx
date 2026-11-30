@@ -3,8 +3,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   BriefcaseBusiness,
-  ShieldCheck,
-} from "lucide-react";
+  from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -86,10 +85,6 @@ export default async function PostJobPage() {
                 Post a Job
               </h1>
 
-              <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg border border-[#d9e9df] bg-[#f0faf4] px-4 py-3 text-sm font-semibold text-[#17663b]">
-                <ShieldCheck className="h-5 w-5" />
-                Verified Employer
-              </div>
             </div>
 
             <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64748b] sm:text-base">
