@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   BriefcaseBusiness,
-  from "lucide-react";
+} from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
