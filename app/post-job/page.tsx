@@ -64,9 +64,9 @@ export default async function PostJobPage() {
 
   return (
     <main className="min-h-screen bg-[#f5f7fb]">
-      <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Page Header */}
-        <div className="mb-8">
+        <div className="mb-4">
           <Link
             href="/employer"
             className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-[#64748b] transition-colors hover:text-[#012169]"
@@ -75,27 +75,27 @@ export default async function PostJobPage() {
             Back to Employer Dashboard
           </Link>
 
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#c8102e]">
-                <BriefcaseBusiness className="h-4 w-4" />
-                Employer Job Posting
-              </div>
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#c8102e]">
+              <BriefcaseBusiness className="h-4 w-4" />
+              Employer Job Posting
+            </div>
 
+            <div className="flex flex-wrap items-center gap-3">
               <h1 className="text-3xl font-bold tracking-tight text-[#012169] sm:text-4xl">
                 Post a Job
               </h1>
 
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64748b] sm:text-base">
-                Tell job seekers about the role.
-                It's free, and it only takes a few minutes.
-              </p>
+              <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-lg border border-[#d9e9df] bg-[#f0faf4] px-4 py-3 text-sm font-semibold text-[#17663b]">
+                <ShieldCheck className="h-5 w-5" />
+                Verified Employer
+              </div>
             </div>
 
-            <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-[#d9e9df] bg-[#f0faf4] px-4 py-3 text-sm font-semibold text-[#17663b]">
-              <ShieldCheck className="h-5 w-5" />
-              Verified Employer
-            </div>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64748b] sm:text-base">
+              Tell job seekers about the role.
+              It's free, and it only takes a few minutes.
+            </p>
           </div>
         </div>
 
