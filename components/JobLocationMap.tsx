@@ -85,9 +85,9 @@ return (
     <iframe title={coords ? "OpenStreetMap map of " + coords.displayName : "OpenStreetMap map of the United Kingdom"} src={embedSrc} style={{ width: "100%", height: 260, border: 0, borderRadius: 6, display: "block", background: "#e8f1f5" }} loading="lazy" />
     <p style={{ fontSize: 12, margin: "8px 0 4px", color: "#476486" }}>
       {status === "searching" ? "Finding \"" + query + "\" on the map..." : status === "found" && coords ? "Showing: " + coords.displayName : status === "not-found" ? "We couldn't find \"" + query + "\" on OpenStreetMap - check the city or postcode." : status === "error" ? "The map lookup is unavailable right now - the United Kingdom map is shown instead." : "United Kingdom - enter a city or postcode above to zoom to the job location."}
-    </p>p>
-    <a href={largerMapHref} target="_blank" rel="noreferrer" style={{ fontSize: 12, fontWeight: 700, color: "#c8102e" }}>View larger map on OpenStreetMap</a>a>
-    <span style={{ fontSize: 12, color: "#476486" }}>{"© OpenStreetMap contributors"}</span>span>
-  </div>div>
+    </p>
+    <a href={largerMapHref} target="_blank" rel="noreferrer" style={{ fontSize: 12, fontWeight: 700, color: "#c8102e" }}>View larger map on OpenStreetMap</a>
+    <span style={{ fontSize: 12, color: "#476486" }}>{"© OpenStreetMap contributors"}</span>
+  </div>
   );
 }
