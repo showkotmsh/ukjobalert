@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
       // The server authenticates the employer and scopes every operation to its own jobs.
       const owned = await auth.db.from("jobs")
-        .select("id,status,slug,title,description").eq("id", jobId).eq("employer_id", auth.user.id).maybeSingle();
+        .select("id,status,slug,title,description,expires_at").eq("id", jobId).eq("employer_id", auth.user.id).maybeSingle();
       if (owned.error) {
         console.error("Job ownership check failed:", owned.error);
         return NextResponse.json({ error: "Unable to check job ownership." }, { status: 500 });
@@ -50,11 +50,11 @@ export async function POST(request: Request) {
 
       if (action === "reopen") {
         const contentError = jobContentError(owned.data.title || "", owned.data.description || "");
-        if (QUARANTINED_JOB_SLUGS.has(owned.data.slug) || contentError) return NextResponse.json({ error: contentError || "This test vacancy is quarantined. Create a new real vacancy." }, { status: 400 });
+        if (QUARANTINED_JOB_SLUGS.has(owned.data.slug) || contentError) return NextResponse.json({ error: contentError || "This test vacancy is quarantined. Create a new real vacancy." }, { status: 400 }); const expired = owned.data.expires_at ? new Date(owned.data.expires_at).getTime() <= Date.now() : false; const newExpiry = typeof body.expires_at === "string" && body.expires_at ? new Date(body.expires_at) : null; if (expired && (!newExpiry || Number.isNaN(newExpiry.getTime()) || newExpiry.getTime() <= Date.now())) return NextResponse.json({ error: "This vacancy has expired. Provide a new expiry date in the future to reopen it.", requires_new_expiry: true }, { status: 400 });
       }
       // 'draft' is an existing supported status; closing removes the public published state.
       const nextStatus = action === "close" ? "draft" : "published";
-      const changed = await auth.db.from("jobs").update({ status: nextStatus })
+      const changed = await auth.db.from("jobs").update({ status: nextStatus, ...(action === "reopen" && typeof body.expires_at === "string" && new Date(body.expires_at).getTime() > Date.now() ? { expires_at: new Date(body.expires_at).toISOString() } : {}) })
         .eq("id", jobId).eq("employer_id", auth.user.id).select("id,status").maybeSingle();
       if (changed.error) {
         console.error("Job status update failed:", changed.error);
