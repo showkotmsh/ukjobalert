@@ -96,10 +96,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const verificationStatus =
-      recommendation === "auto"
-        ? "verified"
-        : "pending";
+    const verificationStatus: string = "pending";
 
     const admin = createAdminClient();
 

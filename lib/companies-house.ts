@@ -127,7 +127,7 @@ export async function getCompaniesHouseCompany(
 
 export function getVerificationRecommendation(
   company: CompanyCheckResult
-): "auto" | "manual" | "reject" {
+): "manual" | "reject" {
   if (
     company.companyStatus.toLowerCase() !==
     "active"
@@ -139,5 +139,5 @@ export function getVerificationRecommendation(
     return "manual";
   }
 
-  return "auto";
+  return "manual";
 }

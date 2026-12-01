@@ -22,24 +22,7 @@ export async function GET(request: NextRequest) {
     return signInError(request);
   }
 
-  const requestedType = searchParams.get("account_type");
-  const accountType =
-    requestedType === "employer"
-      ? "employer"
-      : requestedType === "jobseeker" || requestedType === "job_seeker"
-        ? "jobseeker"
-        : data.user.user_metadata?.account_type === "employer"
-          ? "employer"
-          : "jobseeker";
-
-  if (requestedType || !data.user.user_metadata?.account_type) {
-    const { error: metadataError } = await supabase.auth.updateUser({
-      data: { account_type: accountType },
-    });
-    if (metadataError) {
-      return signInError(request);
-    }
-  }
+  const accountType = data.user.user_metadata?.account_type === "employer" ? "employer" : "jobseeker";
 
   const requestedNext = searchParams.get("next");
   const destination =
