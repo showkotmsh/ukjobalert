@@ -11,6 +11,8 @@ import {
   uploadJobMedia,
   validateJobMedia,
 } from "@/lib/job-media";
+import { isSameOriginRequest, csrfResponse } from "@/lib/csrf";
+import { checkRateLimit, rateLimitKey, rateLimitResponse } from "@/lib/rate-limit";
 
 const allowedCategories = [
   "Healthcare", "Construction", "Hospitality", "Driving", "Warehouse",
@@ -37,12 +39,14 @@ function text(form: FormData, key: string) {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return csrfResponse();
   const uploadedUrls: string[] = [];
   try {
     const supabase = await createClient();
     const { data: { user }, error: userError } = await supabase.auth.getUser();
     if (userError || !user) return NextResponse.json({ error: "Please log in first." }, { status: 401 });
     if (user.user_metadata?.account_type !== "employer") return NextResponse.json({ error: "Only Employer accounts can post jobs." }, { status: 403 });
+    const rl = checkRateLimit(rateLimitKey(request, "jobs:create", user.id), 5, 86400000); if (!rl.allowed) return rateLimitResponse(rl.retryAfterSeconds);
 
     const admin = createAdminClient();
     const { data: verification, error: verificationError } = await admin
