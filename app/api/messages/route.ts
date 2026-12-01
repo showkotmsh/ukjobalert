@@ -10,7 +10,7 @@ import { checkRateLimit, rateLimitKey, rateLimitResponse } from "@/lib/rate-limi
 // with sender_id taken from the session (never from the client).
 export async function POST(request: Request) {
  if (!isSameOriginRequest(request)) return csrfResponse();
- const supabase = createClient();
+ const supabase = await createClient();
  const { data: { user } } = await supabase.auth.getUser();
  if (!user) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
  const limit = checkRateLimit(rateLimitKey(request, "messages:send", user.id), 30, 60_000);
