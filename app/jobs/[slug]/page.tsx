@@ -88,7 +88,7 @@ function renderInline(text: string, keyPrefix: string) {
     const bold = token.match(/^\*\*(.+)\*\*$/) || token.match(/^__(.+)__$/);
     if (bold) return <strong key={key}>{bold[1]}</strong>;
     const link = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/i);
-    if (link) return <a key={key} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+    if (link) return link[1] + " (" + link[2] + ")";
     return token;
   });
 }
