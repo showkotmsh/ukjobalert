@@ -5,9 +5,11 @@ import {
   getVerificationRecommendation,
   normalizeCompanyNumber,
 } from "@/lib/companies-house";
+import { checkRateLimit, rateLimitKey, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
+    const rl = checkRateLimit(rateLimitKey(request, "company-check"), 5, 60000); if (!rl.allowed) return rateLimitResponse(rl.retryAfterSeconds);
     const body = await request.json();
 
     const companyNumber =

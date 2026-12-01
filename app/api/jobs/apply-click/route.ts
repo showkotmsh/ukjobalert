@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { checkRateLimit, rateLimitKey, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(
   request: Request
@@ -26,6 +27,7 @@ export async function POST(
       );
     }
 
+    const rl = checkRateLimit(rateLimitKey(request, "apply-click:" + jobId), 1, 86400000); if (!rl.allowed) return rateLimitResponse(rl.retryAfterSeconds);
     const admin =
       createAdminClient();
 
