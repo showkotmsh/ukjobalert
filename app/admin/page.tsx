@@ -138,7 +138,7 @@ export default async function AdminPage() {
     .from(
       "employer_verifications"
     )
-    .select("*")
+    .select("id,user_id,company_name,company_number,company_status,verification_status,submitted_at")
     .order(
       "submitted_at",
       {

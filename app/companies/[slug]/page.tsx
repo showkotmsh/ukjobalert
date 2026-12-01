@@ -46,7 +46,7 @@ export default async function CompanyProfile({params}:{params:Promise<{slug:stri
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(employerId)) notFound();
   const db = createAdminClient();
   const {data: employerData, error: employerError} = await db.from("employer_verifications")
-    .select("*").eq("user_id", employerId).maybeSingle();
+    .select("id,user_id,company_name,company_number,company_status,verification_status,submitted_at").eq("user_id", employerId).maybeSingle();
   if (employerError) { console.error("Company lookup:",employerError.message); throw new Error("Unable to load company profile"); }
   const employer = employerData as Row | null;
   if (!employer || str(employer.verification_status) !== "verified") notFound();
