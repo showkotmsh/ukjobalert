@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { MessageSquareText, RefreshCw, Search, Send } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+
 import styles from "./messages.module.css";
 
 type Conversation = { id: string; jobTitle: string; candidateId: string; createdAt: string };
@@ -38,13 +38,15 @@ export default function MessagesClient({ userId, conversations, messages, error,
     if (body.length > 5000) { setNotice("Maximum 5,000 characters."); return; }
     setBusy(true); setNotice("");
     try {
-      const supabase = createClient();
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || user?.id !== userId) throw new Error("Session expired. Please sign in again.");
-      const { data, error: sendError } = await supabase.from("job_messages")
-        .insert({ conversation_id: activeId, sender_id: userId, message: body })
-        .select("id,conversation_id,sender_id,message,created_at").single();
-      if (sendError) throw sendError;
+      const response = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conversation_id: activeId, message: body }),
+      });
+      const payload = await response.json().catch(() => null) as { message?: { id: string; conversation_id: string; sender_id: string; message: string; created_at: string }; error?: string } | null;
+      if (!response.ok) throw new Error(payload?.error || "Message could not be sent.");
+      const data = payload?.message;
+      if (!data) throw new Error("Message could not be sent.");
       setLocalMessages(previous => [...previous, {
         id: data.id, conversationId: data.conversation_id,
         senderId: data.sender_id, message: data.message, createdAt: data.created_at,

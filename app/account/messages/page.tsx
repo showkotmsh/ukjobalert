@@ -74,13 +74,15 @@ export default function CandidateMessagesPage() {
     if (body.length > 5000) { setError("Message cannot exceed 5,000 characters."); return; }
     setSending(true); setError("");
     try {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user || user.id !== userId) throw new Error("Session expired. Please sign in again.");
-      const { data, error: insertError } = await supabase.from("job_messages")
-        .insert({ conversation_id: activeId, sender_id: userId, message: body })
-        .select("id,conversation_id,sender_id,message,created_at").single();
-      if (insertError) throw insertError;
+      const response = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conversation_id: activeId, message: body }),
+      });
+      const payload = await response.json().catch(() => null) as { message?: { id: string; conversation_id: string; sender_id: string; message: string; created_at: string }; error?: string } | null;
+      if (!response.ok) throw new Error(payload?.error || "Message could not be sent.");
+      const data = payload?.message;
+      if (!data) throw new Error("Message could not be sent.");
       setMessages(previous => [...previous, data as Message]);
       setDraft("");
     } catch (cause) {

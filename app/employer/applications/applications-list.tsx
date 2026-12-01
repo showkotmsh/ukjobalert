@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+
 import { BookmarkPlus, BookmarkCheck, MessageSquareText } from "lucide-react";
 import { BriefcaseBusiness, CalendarDays, Search, SlidersHorizontal, UsersRound } from "lucide-react";
 import styles from "./applications-list.module.css";
@@ -19,18 +19,14 @@ export default function ApplicationsList({ applications, jobs, employerId, initi
     setMessagingId(application.id);
     setActionError("");
     try {
-      const supabase = createClient();
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || user?.id !== employerId) throw new Error("Please sign in again.");
-      const { data: existing, error: lookupError } = await supabase.from("job_conversations")
-        .select("id").eq("job_id", application.job_id).eq("candidate_id", application.user_id).maybeSingle();
-      if (lookupError) throw lookupError;
-      if (!existing) {
-        const { error: createError } = await supabase.from("job_conversations").insert({
-          job_id: application.job_id, employer_id: employerId, candidate_id: application.user_id,
-        });
-        if (createError && createError.code !== "23505") throw createError;
-      }
+      const response = await fetch("/api/conversations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ application_id: application.id }),
+      });
+      const payload = await response.json().catch(() => null) as { conversation?: { id: string }; error?: string } | null;
+      if (!response.ok) throw new Error(payload?.error || "Could not start conversation.");
+      if (!payload?.conversation) throw new Error("Could not start conversation.");
       router.push("/employer/messages");
       router.refresh();
     } catch (error: unknown) {
@@ -51,16 +47,15 @@ export default function ApplicationsList({ applications, jobs, employerId, initi
     if (!employerId || savingId) return;
     setSavingId(applicationId); setActionError("");
     try {
-      const supabase = createClient();
-      if (shortlisted.includes(applicationId)) {
-        const { error } = await supabase.from("employer_shortlists").delete().eq("employer_id", employerId).eq("application_id", applicationId);
-        if (error) throw error;
-        setShortlisted(prev => prev.filter(id => id !== applicationId));
-      } else {
-        const { error } = await supabase.from("employer_shortlists").insert({ employer_id: employerId, application_id: applicationId });
-        if (error) throw error;
-        setShortlisted(prev => [...prev, applicationId]);
-      }
+      const isShortlisted = shortlisted.includes(applicationId);
+      const response = await fetch("/api/shortlist", {
+        method: isShortlisted ? "DELETE" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ application_id: applicationId }),
+      });
+      const payload = await response.json().catch(() => null) as { error?: string } | null;
+      if (!response.ok) throw new Error(payload?.error || "Could not update shortlist.");
+      setShortlisted(prev => isShortlisted ? prev.filter(id => id !== applicationId) : [...prev, applicationId]);
     } catch (error) { setActionError(error instanceof Error ? error.message : "Could not update shortlist."); }
     finally { setSavingId(null); }
   }

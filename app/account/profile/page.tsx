@@ -160,6 +160,21 @@ export default function CandidateProfilePage() {
     return { path, url: data.publicUrl };
   };
 
+  const uploadProfilePhoto = async (file: File) => {
+    validateFile(file);
+
+    const form = new FormData();
+    form.append("file", file);
+    const response = await fetch("/api/account/profile-photo", { method: "POST", body: form });
+    const payload = await response.json().catch(() => null) as { path?: string; error?: string } | null;
+    if (!response.ok) throw new Error(payload?.error || "Profile photo upload failed.");
+    const path = payload?.path;
+    if (!path) throw new Error("Profile photo upload failed.");
+
+    const { data } = supabase.storage.from("profile-media").getPublicUrl(path);
+    return { path, url: data.publicUrl };
+  };
+
   const handleProfilePhoto = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file || !userId) return;
@@ -168,7 +183,7 @@ export default function CandidateProfilePage() {
     setMessage("");
 
     try {
-      const uploaded = await uploadFile(file, "profile");
+      const uploaded = await uploadProfilePhoto(file);
 
       if (profilePhoto?.path) {
         await supabase.storage.from("profile-media").remove([profilePhoto.path]);
