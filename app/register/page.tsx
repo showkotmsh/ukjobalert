@@ -39,8 +39,8 @@ export default function RegisterPage() {
       setError("Complete all required fields.");
       return;
     }
-    if (password.length < 8) {
-      setError("Password must contain at least 8 characters.");
+    if (password.length < 12) {
+      setError("Password must contain at least 12 characters.");
       return;
     }
     if (!agreed) {
@@ -152,7 +152,7 @@ export default function RegisterPage() {
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                minLength={8}
+                minLength={12}
                 required
                 disabled={loading}
               />
@@ -161,7 +161,7 @@ export default function RegisterPage() {
               </button>
             </div>
 
-            <p id="password-help" className={styles.passwordHelp}>Use at least 8 characters.</p>
+            <p id="password-help" className={styles.passwordHelp}>Use at least 12 characters.</p>
 
             <label className={styles.agree}>
               <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required disabled={loading} />

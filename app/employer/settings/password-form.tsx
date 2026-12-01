@@ -18,7 +18,7 @@ export default function PasswordForm({email,userId}:{email:string;userId:string}
     event.preventDefault();
     setMessage("");setIsError(false);
     if(!email){setMessage("Your account has no email address. Use account recovery.");setIsError(true);return;}
-    if(newPassword.length<8){setMessage("Use at least 8 characters for your new password.");setIsError(true);return;}
+    if(newPassword.length<8){setMessage("Use at least 12 characters for your new password.");setIsError(true);return;}
     if(newPassword!==confirmPassword){setMessage("The new passwords do not match.");setIsError(true);return;}
     if(oldPassword===newPassword){setMessage("Choose a password different from your current one.");setIsError(true);return;}
     setBusy(true);
@@ -41,11 +41,11 @@ export default function PasswordForm({email,userId}:{email:string;userId:string}
     <label htmlFor="current-password">Old Password</label>
     <div className={styles.field}><LockKeyhole size={18}/><input id="current-password" autoComplete="current-password" type={visible?"text":"password"} value={oldPassword} onChange={e=>setOldPassword(e.target.value)} required placeholder="Enter your current password"/></div>
     <label htmlFor="new-password">New Password</label>
-    <div className={styles.field}><LockKeyhole size={18}/><input id="new-password" autoComplete="new-password" type={visible?"text":"password"} minLength={8} value={newPassword} onChange={e=>setNewPassword(e.target.value)} required placeholder="Enter your new password"/></div>
+    <div className={styles.field}><LockKeyhole size={18}/><input id="new-password" autoComplete="new-password" type={visible?"text":"password"} minLength={12} value={newPassword} onChange={e=>setNewPassword(e.target.value)} required placeholder="Enter your new password"/></div>
     <label htmlFor="confirm-password">Confirm New Password</label>
     <div className={styles.field}><LockKeyhole size={18}/><input id="confirm-password" autoComplete="new-password" type={visible?"text":"password"} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required placeholder="Retype your new password"/></div>
     <button type="button" className={styles.show} onClick={()=>setVisible(v=>!v)}>{visible?<EyeOff size={17}/>:<Eye size={17}/>} {visible?"Hide passwords":"Show passwords"}</button>
-    <p className={styles.help}>Use at least 8 characters. For accounts without a password, use the <Link href="/forgot-password">password recovery flow</Link>.</p>
+    <p className={styles.help}>Use at least 12 characters. For accounts without a password, use the <Link href="/forgot-password">password recovery flow</Link>.</p>
     {message&&<p role="status" className={isError?styles.error:styles.success}>{message}</p>}
     <button type="submit" disabled={busy} className={styles.submit}><Save size={17}/>{busy?"Updating...":"Update Password"}</button>
   </form>;

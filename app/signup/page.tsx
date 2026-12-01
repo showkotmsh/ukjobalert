@@ -76,9 +76,9 @@ function SignupForm() {
       return;
     }
 
-    if (password.length < 8) {
+    if (password.length < 12) {
       setError(
-        "Password must contain at least 8 characters."
+        "Password must contain at least 12 characters."
       );
       return;
     }

@@ -119,9 +119,9 @@ export default function ResetPasswordPage() {
       return;
     }
 
-    if (password.length < 8) {
+    if (password.length < 12) {
       setError(
-        "Password must contain at least 8 characters."
+        "Password must contain at least 12 characters."
       );
       return;
     }
@@ -313,7 +313,7 @@ export default function ResetPasswordPage() {
                       "rgba(255,255,255,.88)",
                   }}
                 >
-                  Use at least 8 characters and
+                  Use at least 12 characters and
                   avoid reusing an old password.
                 </p>
               </div>
