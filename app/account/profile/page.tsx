@@ -141,25 +141,6 @@ export default function CandidateProfilePage() {
     }
   };
 
-  const uploadFile = async (file: File, folder: string) => {
-    validateFile(file);
-
-    const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const path = `${userId}/${folder}/${crypto.randomUUID()}.${extension}`;
-
-    const { error } = await supabase.storage
-      .from("profile-media")
-      .upload(path, file, {
-        cacheControl: "3600",
-        upsert: false,
-      });
-
-    if (error) throw error;
-
-    const { data } = supabase.storage.from("profile-media").getPublicUrl(path);
-    return { path, url: data.publicUrl };
-  };
-
   const uploadProfilePhoto = async (file: File) => {
     validateFile(file);
 
@@ -170,6 +151,21 @@ export default function CandidateProfilePage() {
     if (!response.ok) throw new Error(payload?.error || "Profile photo upload failed.");
     const path = payload?.path;
     if (!path) throw new Error("Profile photo upload failed.");
+
+    const { data } = supabase.storage.from("profile-media").getPublicUrl(path);
+    return { path, url: data.publicUrl };
+  };
+
+  const uploadWorkPhoto = async (file: File) => {
+    validateFile(file);
+
+    const form = new FormData();
+    form.append("file", file);
+    const response = await fetch("/api/account/work-photos", { method: "POST", body: form });
+    const payload = await response.json().catch(() => null) as { path?: string; error?: string } | null;
+    if (!response.ok) throw new Error(payload?.error || "Work photo upload failed.");
+    const path = payload?.path;
+    if (!path) throw new Error("Work photo upload failed.");
 
     const { data } = supabase.storage.from("profile-media").getPublicUrl(path);
     return { path, url: data.publicUrl };
@@ -222,7 +218,7 @@ export default function CandidateProfilePage() {
       const uploaded: WorkPhoto[] = [];
 
       for (const file of files) {
-        uploaded.push(await uploadFile(file, "work"));
+        uploaded.push(await uploadWorkPhoto(file));
       }
 
       const next = [...workPhotos, ...uploaded];
@@ -247,11 +243,13 @@ export default function CandidateProfilePage() {
     setMessage("");
 
     try {
-      const { error: removeError } = await supabase.storage
-        .from("profile-media")
-        .remove([photo.path]);
-
-      if (removeError) throw removeError;
+      const response = await fetch("/api/account/work-photos", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: photo.path }),
+      });
+      const payload = await response.json().catch(() => null) as { error?: string } | null;
+      if (!response.ok) throw new Error(payload?.error || "Could not remove photo.");
 
       const next = workPhotos.filter((item) => item.path !== photo.path);
       setWorkPhotos(next);
