@@ -3,9 +3,12 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getVerifiedEmployer, validateJob } from "@/lib/employer-jobs";
 import { jobIndexUrl, submitIndexNow } from "@/lib/indexnow";
+import { csrfResponse, isSameOriginRequest } from "@/lib/csrf";
+import { checkRateLimit, rateLimitKey, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
+        if (!isSameOriginRequest(request)) return csrfResponse();
     const auth = await getVerifiedEmployer();
     if ("error" in auth) {
       return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -67,7 +70,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, job: changed.data });
     }
 
-    const checked = validateJob(body);
+    // H3: at most 5 new jobs per employer per day.
+  const createLimit = checkRateLimit(rateLimitKey(request, "employer-jobs:create", auth.user.id), 5, 86400000);
+  if (!createLimit.allowed) return rateLimitResponse(createLimit.retryAfterSeconds);
+  const checked = validateJob(body);
     if ("error" in checked) {
       return NextResponse.json({ error: checked.error }, { status: 400 });
     }

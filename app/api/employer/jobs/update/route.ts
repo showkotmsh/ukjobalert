@@ -10,6 +10,7 @@ import {
   uploadJobMedia,
   validateJobMedia,
 } from "@/lib/job-media";
+import { csrfResponse, isSameOriginRequest } from "@/lib/csrf";
 
 const allowedCategories = ["Healthcare", "Construction", "Hospitality", "Driving", "Warehouse", "Retail", "IT & Tech", "Education", "Cleaning", "Office", "Other"];
 const allowedJobTypes = ["Full Time", "Part Time", "Temporary", "Contract", "Apprenticeship", "Internship"];
@@ -18,6 +19,7 @@ function validUrl(value: string) { try { const url = new URL(value); return url.
 function text(form: FormData, key: string) { const value = form.get(key); return typeof value === "string" ? value.trim() : ""; }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return csrfResponse();
   const newlyUploaded: string[] = [];
   try {
     const supabase = await createClient();

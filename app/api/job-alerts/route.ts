@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
+import { csrfResponse, isSameOriginRequest } from "@/lib/csrf";
 
 function cleanValue(
   value: FormDataEntryValue | null
@@ -21,6 +22,7 @@ function cleanValue(
  */
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return csrfResponse();
   try {
     const supabase = await createClient();
 
