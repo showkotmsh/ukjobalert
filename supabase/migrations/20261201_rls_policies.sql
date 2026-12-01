@@ -30,13 +30,13 @@ create policy "employer_verifications_owner" on public.employer_verifications
  with check (user_id = auth.uid());
 
 -- ============ job_applications ============
--- A candidate sees only their own applications; the employer of the job
+-- A candidate (user_id) sees only their own applications; the employer of the job
 -- sees applications to their jobs. No one else may read them.
 alter table public.job_applications enable row level security;
 drop policy if exists "job_applications_candidate" on public.job_applications;
 create policy "job_applications_candidate" on public.job_applications
  for select to authenticated
- using (candidate_id = auth.uid());
+ using (user_id = auth.uid());
 drop policy if exists "job_applications_employer" on public.job_applications;
 create policy "job_applications_employer" on public.job_applications
  for select to authenticated
@@ -44,7 +44,7 @@ create policy "job_applications_employer" on public.job_applications
 drop policy if exists "job_applications_insert" on public.job_applications;
 create policy "job_applications_insert" on public.job_applications
  for insert to authenticated
- with check (candidate_id = auth.uid());
+ with check (user_id = auth.uid());
 
 -- ============ job_conversations ============
 -- Only the employer and the candidate of a conversation may see it.
