@@ -1,14 +1,40 @@
 import Home, { type HomeJob } from "./home-client";
 import { getPublicJobs } from "@/lib/public-jobs";
-import { pageMetadata, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
+import { pageMetadata, SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
+
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(SITE_TITLE, SITE_DESCRIPTION, "/");
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "UKJobAlert",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      description: SITE_DESCRIPTION,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "UKJobAlert",
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-GB",
+    },
+  ],
+};
+
 export default async function Page() {
   let jobs: HomeJob[] = [];
   let loadError = false;
   try { jobs = (await getPublicJobs()).slice(0, 8); }
   catch (error) { console.error("Homepage vacancies unavailable", error); loadError = true; }
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
     <link
       rel="preload"
       as="image"
