@@ -22,7 +22,7 @@ export async function getPublicCompanies() {
 
   const { data: jobRows, error: jobsError } = await db
     .from("jobs")
-    .select("id,employer_id,slug,title,location,category,industry,expires_at,created_at,status")
+    .select("id,employer_id,slug,title,location,category,expires_at,created_at,status")
     .in("employer_id", ids)
     .eq("status", "published")
     .order("created_at", { ascending: false });
