@@ -4,7 +4,7 @@ import GlobalNavigationLoader from "@/components/GlobalNavigationLoader";
 import { Inter, Roboto } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import WhatsAppChat from "@/components/whatsapp-chat";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, SITE_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -37,6 +37,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: `${SITE_URL}/`,
+    images: [{ url: SITE_IMAGE, width: 1440, height: 480, alt: "UKJobAlert — Find free UK jobs from verified employers" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_IMAGE],
   },
 };
 
