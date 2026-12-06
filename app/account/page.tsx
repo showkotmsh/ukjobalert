@@ -264,6 +264,7 @@ export default function AccountPage() {
           <nav className={styles.sideNav}>
             <Link href="/account" className={styles.active} onClick={() => setSidebarOpen(false)}><LayoutDashboard /> Dashboard</Link>
             <Link href="/account/profile" onClick={() => setSidebarOpen(false)}><UserRound /> My Profile</Link>
+            <Link href="/account/cv" onClick={() => setSidebarOpen(false)}><FileText />My CV</Link>
             <Link href="/account/applications" onClick={() => setSidebarOpen(false)}><FileText /> Applications <span className={styles.count}>{applicationCount}</span></Link>
             <Link href="/account/saved-jobs" onClick={() => setSidebarOpen(false)}><Heart /> Saved Jobs <span className={styles.count}>{savedJobCount}</span></Link>
             <Link href="/account/messages" onClick={() => setSidebarOpen(false)}><MessageSquareText /> Messages</Link>
