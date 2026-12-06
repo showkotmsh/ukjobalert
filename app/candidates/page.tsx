@@ -137,7 +137,7 @@ export default function CandidatesPage() {
               <span className={styles.logoText}>UKJobAlert</span>
             </Link>
             <div className={styles.actions}>
-              <Link href="/auth/sign-in" className={styles.signIn}>
+              <Link href="/login" className={styles.signIn}>
                 Sign in
               </Link>
               <Link href="/post-job" className={styles.postJob}>
@@ -236,7 +236,7 @@ export default function CandidatesPage() {
                       Sign in with your employer account, or get verified first.
                     </p>
                     <p style={{ margin: 0, display: "flex", gap: 16, flexWrap: "wrap" }}>
-                      <Link href="/auth/sign-in" style={{ color: "#C8102E", fontWeight: 700 }}>
+                      <Link href="/login" style={{ color: "#C8102E", fontWeight: 700 }}>
                         Sign in →
                       </Link>
                       <Link href="/employer/verification" style={{ color: "#C8102E", fontWeight: 700 }}>
