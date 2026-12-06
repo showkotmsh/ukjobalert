@@ -22,7 +22,7 @@ export default function Header(){
  const candidate=pathname==="/account" || pathname.startsWith("/account/");
  const dashboard=employer||candidate;
  const showAccount=authChecked ? isAuthenticated : dashboard;
- const links=[["Home","/"],["Jobs","/jobs"],["Companies","/companies"],["Employers","/employer"],["About","/about"],["Contact","/contact"]];
+ const links=[["Home","/"],["Jobs","/jobs"],["Companies","/companies"],["Employers","/employer"],["News","/news"],["About","/about"],["Contact","/contact"]];
  const current=(href:string)=>href==="/" ? pathname==="/" : pathname===href||pathname.startsWith(href+"/");
  async function signOut(){await createClient().auth.signOut();router.replace("/login");router.refresh();}
  return <header className="grow-header"><div className="grow-nav-inner">
