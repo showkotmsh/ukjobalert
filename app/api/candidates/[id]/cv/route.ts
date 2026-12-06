@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getAdminSupabaseClient } from "@/lib/job-media";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { CV_BUCKET, isVerifiedEmployer } from "@/lib/candidate-cv";
 
 /**
@@ -42,7 +42,7 @@ export async function GET(
   if (error || !profile?.cv_file_path) {
     return NextResponse.json({ error: "CV not found." }, { status: 404 });
   }
-  const admin = getAdminSupabaseClient();
+  const admin = createAdminClient();
   const { data: file, error: downloadError } = await admin.storage
     .from(CV_BUCKET)
     .download(profile.cv_file_path);
