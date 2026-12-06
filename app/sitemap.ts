@@ -1,20 +1,20 @@
 import { isPublicJob } from "@/lib/job-publication";
 import type { MetadataRoute } from "next";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient } from "@/lib/supabase/admin"; import { NEWS_ARTICLES } from "@/lib/news";
 
 export const dynamic = "force-dynamic";
 
 const SITE = "https://www.ukjobalert.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = ["", "/jobs", "/companies", "/about", "/contact", "/faq", "/privacy-policy", "/terms", "/security-privacy", "/how-it-works", "/jobs/remote", "/jobs/visa-sponsorship", "/jobs/london", "/jobs/manchester", "/jobs/birmingham", "/jobs/nhs", "/guides/jobs-in-uk-for-foreigners", "/employers", "/site-map"];
+  const paths = ["", "/jobs", "/news", "/companies", "/about", "/contact", "/faq", "/privacy-policy", "/terms", "/security-privacy", "/how-it-works", "/jobs/remote", "/jobs/visa-sponsorship", "/jobs/london", "/jobs/manchester", "/jobs/birmingham", "/jobs/nhs", "/guides/jobs-in-uk-for-foreigners", "/employers", "/site-map"];
   const staticPages: MetadataRoute.Sitemap = paths.map((path) => ({
     url: `${SITE}${path || "/"}`,
     changeFrequency: path === "/jobs" ? "daily" : "weekly",
     priority: path === "" ? 1 : path === "/jobs" ? 0.9 : 0.5,
   }));
 
-  try {
+  const newsPages: MetadataRoute.Sitemap = NEWS_ARTICLES.map((article) => ({ url: `${SITE}/news/${article.slug}`, lastModified: new Date(article.date), changeFrequency: "weekly", priority: 0.7, })); try {
     const db = createAdminClient();
     const { data: verified, error: verificationError } = await db
       .from("employer_verifications")
@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("verification_status", "verified");
     if (verificationError) throw verificationError;
     const verifiedIds = new Set((verified ?? []).map((item) => String(item.user_id)));
-    if (!verifiedIds.size) return staticPages;
+    if (!verifiedIds.size) return [...staticPages, ...newsPages];
 
     const jobPages: MetadataRoute.Sitemap = [];
     const now = Date.now();
@@ -49,9 +49,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
       if (rows.length < pageSize) break;
     }
-    return [...staticPages, ...jobPages];
+    return [...staticPages, ...newsPages, ...jobPages];
   } catch (error) {
     console.error("Sitemap job loading failed:", error);
-    return staticPages;
+    return [...staticPages, ...newsPages];
   }
 }
