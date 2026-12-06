@@ -17,6 +17,7 @@ import styles from "./AccountNav.module.css";
 const items = [
   { href: "/account", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/account/profile", label: "My Profile", icon: UserRound },
+  { href: "/account/cv", label: "My CV", icon: FileText },
   { href: "/account/applications", label: "Applications", icon: FileText },
   { href: "/account/saved-jobs", label: "Saved Jobs", icon: Heart },
   { href: "/jobs", label: "Find Jobs", icon: BriefcaseBusiness },
