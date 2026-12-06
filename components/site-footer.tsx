@@ -56,7 +56,7 @@ export default function SiteFooter() {
           </div>
 
           <FooterColumn title="Job seekers">
-            <FooterLink href="/jobs">Find jobs</FooterLink>
+            <FooterLink href="/jobs">Find jobs</FooterLink>          <FooterLink href="/news">News</FooterLink>
             <FooterLink href="/companies">Companies</FooterLink>
             <FooterLink href="/account">Saved jobs</FooterLink>
             <FooterLink href="/account/alerts">Job alerts</FooterLink>
