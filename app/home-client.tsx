@@ -421,7 +421,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
           <FooterColumn
             title="Quick Links"
             links={[
-              { label: "Browse Jobs", href: "/jobs" },
+              { label: "Browse Jobs", href: "/jobs" }, { label: "News", href: "/news" },
               { label: "Companies", href: "/companies" },
               { label: "About Us", href: "/about" },
               { label: "Contact Us", href: "/contact" },
