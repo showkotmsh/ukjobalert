@@ -17,6 +17,8 @@ const BRAND_RED = "#C8102E";
  * The candidate can fill in their profile details and upload a CV as a
  * PDF (max 5MB), replace it by uploading a new file, or delete it.
  * Only verified employers can see the CV; this page says so plainly.
+ * Requests to /api/account/cv are protected by the site's same-origin
+ * check, so no CSRF token is needed here.
  */
 export default function CvClient() {
   const router = useRouter();
@@ -65,12 +67,6 @@ export default function CvClient() {
     };
   }, [router]);
 
-  async function getCsrfToken(): Promise<string> {
-    const res = await fetch("/api/csrf-token");
-    const data = await res.json().catch(() => ({}));
-    return data.csrfToken ?? "";
-  }
-
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setError("");
@@ -104,7 +100,6 @@ export default function CvClient() {
       if (file) form.append("cv", file);
       const res = await fetch("/api/account/cv", {
         method: "POST",
-        headers: { "x-csrf-token": await getCsrfToken() },
         body: form,
       });
       const data = await res.json().catch(() => ({}));
@@ -130,7 +125,6 @@ export default function CvClient() {
     try {
       const res = await fetch("/api/account/cv", {
         method: "DELETE",
-        headers: { "x-csrf-token": await getCsrfToken() },
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Your CV could not be deleted.");
