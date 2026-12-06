@@ -154,7 +154,7 @@ export default function CandidatesPage() {
                 CVs shared by job seekers, available only to verified employers.
               </p>
               <div className={styles.searchBox}>
-                <div className={styles.searchField}>
+                <label className={styles.searchField}>
                   <Search size={18} className={styles.searchIcon} />
                   <input
                     className={styles.searchInput}
@@ -163,8 +163,8 @@ export default function CandidatesPage() {
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                   />
-                </div>
-                <div className={styles.searchField}>
+                </label>
+                <label className={styles.searchField}>
                   <MapPin size={18} className={styles.searchIcon} />
                   <input
                     className={styles.searchInput}
@@ -181,7 +181,7 @@ export default function CandidatesPage() {
                   >
                     <LocateFixed size={16} />
                   </button>
-                </div>
+                </label>
                 <button className={styles.searchBtn} type="button">
                   <Search size={16} /> Search
                 </button>
@@ -192,14 +192,14 @@ export default function CandidatesPage() {
           <div className={styles.content}>
             <button
               type="button"
-              className={styles.mobileFilters}
+              className={styles.mobileFilter}
               onClick={() => setMobileFilters(!mobileFilters)}
             >
               <SlidersHorizontal size={18} />
               {mobileFilters ? "Hide Filters" : "Show Filters"}
             </button>
             <div className={styles.layout}>
-              <aside className={styles.filters}>
+              <aside className={`${styles.filters} ${mobileFilters ? styles.showFilters : ""}`}>
                 <div className={styles.filterGroup}>
                   <h3 className={styles.filterTitle}>
                     <Filter size={16} /> Job Type
@@ -299,7 +299,7 @@ export default function CandidatesPage() {
                         </p>
                       </div>
                     ) : (
-                      <div className={styles.grid}>
+                      <div className={styles.cards}>
                         {filtered.map((c) => (
                           <article key={c.id} className={styles.card}>
                             <div className={styles.avatar}>{initials(c.full_name)}</div>
@@ -331,7 +331,6 @@ export default function CandidatesPage() {
                               <div className={styles.cardAction}>
                                 <a
                                   href={`/api/candidates/${c.id}/cv`}
-                                  className={styles.profileBtn}
                                   download
                                 >
                                   <Download size={15} /> Download CV
