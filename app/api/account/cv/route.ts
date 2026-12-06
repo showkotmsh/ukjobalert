@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getAdminSupabaseClient } from "@/lib/job-media";
-import { checkCsrfTokenForRequest } from "@/lib/csrf";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { isSameOriginRequest, csrfResponse } from "@/lib/csrf";
 import {
   CV_BUCKET,
   CV_JOB_TYPES,
@@ -48,10 +48,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const { error: csrfError } = checkCsrfTokenForRequest(request);
-  if (csrfError) {
-    return NextResponse.json({ error: "Invalid CSRF token." }, { status: 403 });
-  }
+  if (!isSameOriginRequest(request)) return csrfResponse();
   const supabase = await createClient();
   const {
     data: { user },
@@ -123,7 +120,7 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    const admin = getAdminSupabaseClient();
+    const admin = createAdminClient();
     const path = cvStoragePath(user.id);
     const { error: uploadError } = await admin.storage
       .from(CV_BUCKET)
@@ -155,7 +152,7 @@ export async function POST(request: NextRequest) {
         ...(cvFilePath
           ? {
               cv_file_path: cvFilePath,
-              cv_file_name: cvFileName ?? existing?.cv_file_name ?? "cv.pdf",
+              cv_file_name: cvFileName ?? "cv.pdf",
               cv_uploaded_at: cvUploadedAt ?? new Date().toISOString(),
             }
           : {}),
@@ -175,10 +172,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
-  const { error: csrfError } = checkCsrfTokenForRequest(request);
-  if (csrfError) {
-    return NextResponse.json({ error: "Invalid CSRF token." }, { status: 403 });
-  }
+  if (!isSameOriginRequest(request)) return csrfResponse();
   const supabase = await createClient();
   const {
     data: { user },
@@ -194,7 +188,7 @@ export async function DELETE(request: NextRequest) {
   if (!existing?.cv_file_path) {
     return NextResponse.json({ error: "You have no CV to delete." }, { status: 400 });
   }
-  const admin = getAdminSupabaseClient();
+  const admin = createAdminClient();
   await admin.storage.from(CV_BUCKET).remove([existing.cv_file_path]);
   const { data, error } = await supabase
     .from("candidate_profiles")
