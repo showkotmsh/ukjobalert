@@ -41,7 +41,7 @@ export default function CvClient() {
       try {
         const res = await fetch("/api/account/cv");
         if (res.status === 401) {
-          router.push("/auth/sign-in?next=/account/cv");
+          router.push("/login");
           return;
         }
         const data = await res.json().catch(() => ({}));
