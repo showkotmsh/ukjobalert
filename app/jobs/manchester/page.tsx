@@ -2,8 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import SeoJobResults from "@/components/seo-job-results";
 
 export const metadata = pageMetadata(
-  "Jobs in Manchester | UK Job Alert",
-  "Looking for work in Manchester? These are the Manchester roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Manchester roles.",
+  "Jobs in Manchester – Free Job Alerts",
+  "Search Manchester jobs and set free job alerts on UKJobAlert. Popular searches include care, warehouse, hospitality, retail, cleaning and construction roles.",
   "/jobs/manchester"
 );
 
@@ -14,7 +14,7 @@ export default function ManchesterJobsPage() {
       emptyTitle="No Manchester vacancies listed right now"
       eyebrow="Jobs in Manchester"
       title="Jobs in Manchester"
-      description="Looking for work in Manchester? These are the Manchester roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more Manchester roles."
+      description="Looking for work in Manchester? Job seekers often search here for care, warehouse, hospitality, retail, cleaning and construction roles. Set a free job alert and we will email you when a matching Manchester role is listed."
     />
   );
 }
