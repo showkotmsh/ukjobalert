@@ -10,7 +10,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import EmployerJobForm from "@/components/EmployerJobForm";
 
 export const metadata = {
-  title: "Post a Job | UKJobAlert",
+  title: { absolute: "Post a Job | UKJobAlert" },
   description:
     "Post a job on UKJobAlert. It's free for verified UK employers — just fill in the vacancy details.",
 };
