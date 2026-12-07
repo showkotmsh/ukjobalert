@@ -57,7 +57,7 @@ function buildUrl(current: { keyword: string; location: string; category: string
 export async function generateMetadata({ searchParams }: Props) {
   const params = await searchParams;
   const filtered = ["keyword", "location", "category", "type", "sort", "selected"].some(key => Boolean(param(params[key])));
-  return { ...pageMetadata("Find Free UK Jobs and Current Vacancies by Role", "Find free UK jobs and current vacancies by role, location, category and employment type. Review employer details and apply directly to verified employers on UKJobAlert.", "/jobs"),
+  return { ...pageMetadata("UK Jobs & Free Job Alerts", "Search UK jobs and set free job alerts on UKJobAlert. Browse roles by location, category and type, and apply directly to employers verified via Companies House.", "/jobs"),
     robots: { index: !filtered, follow: true } };
 }
 
