@@ -2,8 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import SeoJobResults from "@/components/seo-job-results";
 
 export const metadata = pageMetadata(
-  "Jobs in London | UK Job Alert",
-  "Looking for work in London? These are the London roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more London roles.",
+  "Jobs in London – Free Job Alerts",
+  "Search London jobs and set free job alerts on UKJobAlert. Popular searches include care, warehouse, hospitality, retail, cleaning and construction roles.",
   "/jobs/london"
 );
 
@@ -14,7 +14,7 @@ export default function LondonJobsPage() {
       emptyTitle="No London vacancies listed right now"
       eyebrow="Jobs in London"
       title="Jobs in London"
-      description="Looking for work in London? These are the London roles listed on UKJobAlert right now. Use the full jobs search to filter by place and find more London roles."
+      description="Looking for work in London? Job seekers often search here for care, warehouse, hospitality, retail, cleaning and construction roles. Set a free job alert and we will email you when a matching London role is listed."
     />
   );
 }
