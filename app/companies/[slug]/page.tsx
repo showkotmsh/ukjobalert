@@ -32,9 +32,9 @@ function cleanText(v: unknown) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(slug)) return { title: "Company not found", robots: { index: false } };
+  if (!/^[0-9a-f-]{36}$/i.test(slug)) notFound();
   const { data } = await createAdminClient().from("employer_verifications").select("company_name,verification_status").eq("user_id", slug).maybeSingle();
-  if (!data || data.verification_status !== "verified") return { title: "Company not found", robots: { index: false } };
+  if (!data || data.verification_status !== "verified") notFound();
   return pageMetadata(
     `${data.company_name} Jobs and Company Profile`,
     `Explore ${data.company_name}'s company profile and current vacancies on UKJobAlert. Review job descriptions, locations and application details for available roles.`,
