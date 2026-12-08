@@ -20,6 +20,7 @@ export default function EmployersPage() {
               <Link href="/post-job" className="inline-flex min-h-[50px] items-center gap-2 bg-[#C8102E] px-6 text-[14px] font-bold text-white hover:bg-[#A50D26]">Post a vacancy <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/employer/verify" className="inline-flex min-h-[50px] items-center border border-[#cfd5dc] bg-white px-6 text-[14px] font-bold text-[#07182d] hover:bg-[#f7f8f9]">Verify your company</Link>
             </div>
+            <p className="mt-4 text-[#5d6673]">New to posting? Read our <Link href="/employers/post-a-job-free" className="font-semibold text-[#C8102E] underline">guide to posting a job free</Link>Link>.</p>
           </div>
 
           <div className="relative bg-[#07182d] px-7 py-12 text-white sm:px-10 lg:flex lg:items-center lg:px-12">
