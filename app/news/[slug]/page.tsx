@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import Script from "next/script";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { NEWS_ARTICLES, getNewsArticle, formatNewsDate } from "@/lib/news";
 
 export function generateStaticParams() {
@@ -28,8 +29,31 @@ export default async function NewsArticlePage({
   const article = getNewsArticle(slug);
   if (!article) notFound();
   const otherArticles = NEWS_ARTICLES.filter((item) => item.slug !== article.slug);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.date,
+    mainEntityOfPage: `${SITE_URL}/news/${article.slug}`,
+    author: {
+      "@type": "Organization",
+      name: "UKJobAlert",
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "UKJobAlert",
+      url: SITE_URL,
+    },
+  };
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <Script
+        id="news-article-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link href="/news" className="font-semibold text-[#C8102E] hover:underline">
         ← All news
       </Link>
