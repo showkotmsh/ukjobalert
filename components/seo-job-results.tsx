@@ -12,6 +12,8 @@ import {
 
 import { createClient } from "@/lib/supabase/server";
 import MainHeader from "@/components/main-header";
+import FaqSection from "@/components/faq-section";
+import { getLandingFaqs } from "@/lib/landing-faqs";
 
 type Job = {
   id: string;
@@ -61,16 +63,17 @@ function formatSalary(salary: string | null) {
 
   const cleaned = salary
     .trim()
-    .replace(/^(?:\u00A3|Â\u00A3|â‚£|┬ú|Tú)\s*/i, "");
+    .replace(/^(?:£|Â£|â‚£|┬ú|Tú)\s*/i, "");
 
-  return /^\d/.test(cleaned) ? `\u00A3${cleaned}` : salary.trim();
+  return /^\d/.test(cleaned) ? `£${cleaned}` : salary.trim();
 }
 
 export default async function SeoJobResults({
   eyebrow,
   title,
   description,
-  mode, emptyTitle,
+  mode,
+  emptyTitle,
 }: SeoJobResultsProps) {
   const supabase = await createClient();
   const {
@@ -121,13 +124,17 @@ export default async function SeoJobResults({
 
   const { data, error } = await query;
   if (error) console.error(error);
-  const candidates = ((data || []) as Job[]).filter(job => isPublicJob(job));
-  const owners = [...new Set(candidates.map(job => job.employer_id))];
+  const candidates = ((data || []) as Job[]).filter((job) => isPublicJob(job));
+  const owners = [...new Set(candidates.map((job) => job.employer_id))];
   const { data: verified } = owners.length
-    ? await supabase.from("employer_verifications").select("user_id").in("user_id", owners).eq("verification_status", "verified")
+    ? await supabase
+        .from("employer_verifications")
+        .select("user_id")
+        .in("user_id", owners)
+        .eq("verification_status", "verified")
     : { data: [] };
-  const verifiedIds = new Set((verified ?? []).map(row => row.user_id));
-  const jobs = candidates.filter(job => verifiedIds.has(job.employer_id));
+  const verifiedIds = new Set((verified ?? []).map((row) => row.user_id));
+  const jobs = candidates.filter((job) => verifiedIds.has(job.employer_id));
 
   const modeLabels: Record<typeof mode, string> = {
     remote: "remote",
@@ -187,7 +194,7 @@ export default async function SeoJobResults({
               {emptyTitle ?? `No ${modeLabel} vacancies listed right now`}
             </h2>
             <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#667085]">
-              New verified employer vacancies are added as they're published. Browse all UK jobs or check back soon.
+              New verified employer vacancies are added as they&apos;re published. Browse all UK jobs or check back soon.
             </p>
             <Link
               href="/jobs"
@@ -241,6 +248,8 @@ export default async function SeoJobResults({
             ))}
           </div>
         )}
+
+        <FaqSection faqs={getLandingFaqs(mode, jobs.length)} />
       </section>
     </main>
   );
