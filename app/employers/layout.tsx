@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Post UK Job Vacancies for Free and Find Candidates",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     title: "Post UK Job Vacancies for Free and Find Candidates | UKJobAlert",
     description:
       "Post UK job vacancies for free and manage them on UKJobAlert after completing the employer company information check.",
+    images: [SITE_IMAGE],
   },
   robots: {
     index: true,
