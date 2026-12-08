@@ -67,6 +67,7 @@ export default function SiteFooter() {
             <FooterLink href="/employers">For employers</FooterLink>
             <FooterLink href="/employer/verify">Company verification</FooterLink>
             <FooterLink href="/post-job">Post a job</FooterLink>
+            <FooterLink href="/employers/post-a-job-free">Post a job free</FooterLink>
             <FooterLink href="/employer/jobs">Manage jobs</FooterLink>
             <FooterLink href="/how-it-works">How it works</FooterLink>
           </FooterColumn>
