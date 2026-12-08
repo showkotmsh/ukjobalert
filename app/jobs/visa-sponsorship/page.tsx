@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-
+import { SITE_IMAGE } from "@/lib/seo";
 import SeoJobResults from "@/components/seo-job-results";
 
 export const metadata: Metadata = {
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
       "Browse UK vacancies where the employer has stated that visa sponsorship may be available.",
     url: "/jobs/visa-sponsorship",
     type: "website",
+    images: [SITE_IMAGE],
   },
 };
 
