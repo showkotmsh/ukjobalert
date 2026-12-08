@@ -4,7 +4,7 @@ import CvClient from "./CvClient";
 import styles from "../accountSubpage.module.css";
 
 export const metadata: Metadata = {
-  title: "My CV | UKJobAlert",
+  title: { absolute: "My CV | UKJobAlert" },
   description:
     "Upload your CV as a PDF and add your profile details. Only verified employers can see your CV.",
   robots: { index: false, follow: false },
