@@ -10,7 +10,7 @@ import {
 import { createAdminClient } from "@/lib/supabase/admin";
 import styles from "./company-profile.module.css";
 
-export const dynamic = "force-dynamic";
+
 type Row = Record<string, unknown>;
 const str = (v: unknown) => typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
 const get = (r: Row, keys: string[]) => keys.map(k => str(r[k])).find(Boolean) || "";
@@ -132,4 +132,12 @@ export default async function CompanyProfile({params}:{params:Promise<{slug:stri
       </aside>
     </div>
   </div></main>;
+}
+
+export const dynamicParams = false;
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const { data } = await createAdminClient().from("employer_verifications").select("user_id").eq("verification_status", "verified");
+  return (data ?? []).map((row) => ({ slug: row.user_id }));
 }
