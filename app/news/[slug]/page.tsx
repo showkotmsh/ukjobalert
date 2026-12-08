@@ -34,7 +34,7 @@ export default async function NewsArticlePage({
     "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
-    datePublished: article.date,
+    datePublished: article.date + "T00:00:00Z",
     mainEntityOfPage: `${SITE_URL}/news/${article.slug}`,
     author: {
       "@type": "Organization",
