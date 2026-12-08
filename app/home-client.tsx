@@ -444,7 +444,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
           <FooterColumn
             title="For Employers"
             links={[
-              { label: "Post a Job", href: "/post-job" },
+              { label: "Post a Job", href: "/post-job" },    { label: "Post a job free", href: "/employers/post-a-job-free" },
               { label: "Employer Login", href: "/login" },
               { label: "Employer Dashboard", href: "/employer" },
               { label: "Manage Jobs", href: "/employer/jobs" },
