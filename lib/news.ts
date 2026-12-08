@@ -96,3 +96,62 @@ export function formatNewsDate(date: string): string {
     timeZone: "UTC",
   });
 }
+
+// Newest stories, added 9 December 2026. They are added to the front of
+// NEWS_ARTICLES so the news listing shows the latest stories first.
+NEWS_ARTICLES.unshift(
+  {
+    slug: "uk-hiring-falls-again-pay-growth-slows",
+    title: "UK hiring falls again in November as pay growth slows",
+    excerpt:
+      "Permanent placements and temporary billings fell for a second month running, while starting salaries rose at their slowest pace since May.",
+    date: "2026-12-09",
+    sourceName: "KPMG / REC",
+    sourceUrl:
+      "https://kpmg.com/uk/en/media/press-releases/2026/12/kpmg-and-rec-uk-report-on-jobs-december-2026.html",
+    sourceDate: "7 December 2026",
+    body: [
+      "Hiring activity in the UK fell again in November, according to the latest KPMG and REC UK Report on Jobs, published on 7 December. Permanent placements and temporary billings both fell for a second month in a row, and pay trends weakened, in a sign that employers are still holding back on recruitment.",
+      "The report is compiled by S&P Global from a survey of around 400 recruitment consultancies. It found that permanent placements fell at a modest pace, and more slowly than in October, while temporary billings fell at the steepest pace in over a year. Starting salaries still rose, but at the slowest rate since May.",
+      "The number of people looking for work continued to rise in November. The report links the increase to redundancies and fewer job opportunities, which means more candidates are now competing for each vacancy. That is a difficult backdrop for jobseekers, and it makes a well-targeted application more important than ever.",
+      "The picture varied by region. The Midlands recorded the sharpest fall in permanent placements, and the quickest since May, while the South of England also recorded a solid reduction. Placements rose modestly in the North of England and in London. On temporary work, the North of England was the only region where billings increased.",
+      "For jobseekers, the message is to keep applying, but to apply well. A CV and covering letter that match the specific role, and that show the skills the employer asked for, stand a better chance when competition is high. Temporary work can also be a useful route in: it builds experience, keeps income coming in, and can lead to a permanent role. We will keep tracking the monthly Report on Jobs, and the official labour market figures, on this page.",
+      "If you are looking for work now, it also helps to widen the search a little. Roles in a nearby town, a different shift pattern or a temporary contract can be a way into an employer, and they are worth considering alongside the permanent roles you really want.",
+    ],
+  },
+  {
+    slug: "nhs-agenda-for-change-pay-reform-offer-england",
+    title: "NHS employers put forward Agenda for Change pay structure reform offer",
+    excerpt:
+      "The offer would change pay points in bands 1 to 7, backdated to 1 April 2026 if agreed, while unions consult their members.",
+    date: "2026-12-09",
+    sourceName: "NHS Employers",
+    sourceUrl:
+      "https://www.nhsemployers.org/articles/agenda-change-pay-structure-reform-offer-england",
+    sourceDate: "8 December 2026",
+    body: [
+      "NHS Employers has published a pay structure reform offer for staff on Agenda for Change terms in England. The offer follows negotiations that began in March 2026 through the NHS Staff Council, and it is now being put to trade unions, which will consult their members before the Staff Council reports back.",
+      "The offer deals with the structure of Agenda for Change pay, rather than the headline pay award for 2027/28, which is a separate matter. If the offer is agreed, the first phase would be backdated to 1 April 2026. Not every issue raised in the negotiations is addressed in this offer, and the unions will consider what it means for their members.",
+      "For staff in bands 1 and 2, the offer links pay to the Real Living Wage benchmark. From 1 April 2027, a further payment would take the 2027/28 salary for those bands to £26,717. In band 3, the entry point would rise, and the top of the band would rise to create a £900 difference between the top of band 3 and the entry point of band 4. The entry point of band 4 would also rise.",
+      "There are changes in bands 5 to 7 as well. In band 5, the intermediate point would rise by 0.5% and the top of the band by 1.5%. In band 6, the entry point would rise by 1.5%, the intermediate point by 0.5% and the top by 1.5%. In band 7, the entry point would rise by 1.5%, the intermediate point by 0.5% and the top by 0.4%, and the gap between the top of band 7 and the entry point of band 8a would increase to 2.3%.",
+      "For people considering an NHS career, or already working in the NHS, the offer is a reminder to check the pay band for a role carefully, and to read the full listing before applying. Pay is only part of the picture — working patterns, location and the team matter too — but a clearer pay structure makes it easier to see how a role could develop. We will update this story when the unions have consulted their members and the NHS Staff Council has reported back.",
+    ],
+  },
+  {
+    slug: "alstom-1-7bn-rail-deal-derby-120-jobs",
+    title: "Alstom's £1.7bn rail deal brings 120 new jobs to Derby",
+    excerpt:
+      "Alstom will build 149 new trains for Great British Railways at its Litchurch Lane site, creating 120 jobs in Derby.",
+    date: "2026-12-09",
+    sourceName: "BBC News",
+    sourceUrl: "https://www.bbc.com/news/articles/c3vg2kq44gx1o",
+    sourceDate: "4 December 2026",
+    body: [
+      "Alstom has been chosen to build 149 new trains for Great British Railways in a £1.7 billion deal, creating 120 new jobs at its Litchurch Lane site in Derby. The announcement was reported by the BBC on 4 December, and the Department for Transport said it was the biggest mainline rolling stock order it had ever placed.",
+      "The new fleet will be made up of 67 five-car trains and 82 three-car trains. They will be designed, engineered, manufactured and tested in Derby, and will serve 81 stations in south east London and north Kent for the train operator Southeastern. The deal also includes an eight-year support and service contract.",
+      "The jobs are a boost for Derby, which has a long history in railway engineering, and for Alstom's Litchurch Lane site, one of the largest train factories in the UK. The deal comes after a difficult period for the site: in 2024, Alstom won a £370 million contract to build trains for the Elizabeth line in London, less than three months after starting a redundancy consultation that put 1,300 jobs at risk.",
+      "Alstom's UK managing director, Rob Whyte, said the company was delighted to be chosen, and the Transport Secretary, Heidi Alexander, described the deal as a historic investment. For people looking for work in Derby and the wider East Midlands, the new roles are worth watching, and they will be joined by opportunities across the supply chain as the trains are built.",
+      "If you are interested in manufacturing and engineering roles, keep an eye on the employers involved in the project and on our jobs pages. Large orders like this one can create openings not only on the factory floor, but in engineering, quality, logistics and support roles as well. We will add links to live vacancies in Derby and the East Midlands as they are published.",
+    ],
+  },
+);
