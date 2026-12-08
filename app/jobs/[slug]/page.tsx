@@ -120,12 +120,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { data: job } = await db.from("jobs").select("slug,title,location,employer_id,expires_at")
     .eq("slug", slug).eq("status", "published").maybeSingle();
   if (!job || !isPublicJob(job)) {
-    return { title: "Job Not Found", robots: { index: false, follow: false } };
+    notFound();
   }
   const { data: employer } = await db.from("employer_verifications")
     .select("verification_status").eq("user_id", job.employer_id).maybeSingle();
   if (employer?.verification_status !== "verified") {
-    return { title: "Job Not Found", robots: { index: false, follow: false } };
+    notFound();
   }
   const title = value(job.title) || "Job Opportunity";
   const location = value(job.location);
