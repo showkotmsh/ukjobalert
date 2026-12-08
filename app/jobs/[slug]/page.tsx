@@ -13,7 +13,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import JobActions from "./JobActions";
 import styles from "./job-details.module.css";
 
-export const dynamic = "force-dynamic";
+
 type RecordData = Record<string, unknown>;
 const value = (v: unknown) => typeof v === "string" && v.trim() ? v.trim() : typeof v === "number" ? String(v) : "";
 const first = (row: RecordData, keys: string[]) => keys.map(k => value(row[k])).find(Boolean) || "";
@@ -347,4 +347,13 @@ export default async function JobDetails({ params }: { params: Promise<{ slug: s
       </div>
     </main>
   );
+}
+
+export const dynamicParams = false;
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const db = createAdminClient();
+  const { data } = await db.from("jobs").select("slug").eq("status", "published");
+  return (data ?? []).map((job) => ({ slug: job.slug }));
 }
