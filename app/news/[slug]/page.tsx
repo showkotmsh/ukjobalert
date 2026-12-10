@@ -28,78 +28,139 @@ export default async function NewsArticlePage({
   const { slug } = await params;
   const article = getNewsArticle(slug);
   if (!article) notFound();
-  const otherArticles = NEWS_ARTICLES.filter((item) => item.slug !== article.slug);
+  const otherArticles = NEWS_ARTICLES.filter(
+    (item) => item.slug !== article.slug
+  ).slice(0, 3);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
-    datePublished: article.date + "T00:00:00Z",
+    image: article.image,
+    datePublished: article.date,
+    dateModified: article.date,
+    author: { "@type": "Organization", name: "UKJobAlert" },
+    publisher: { "@type": "Organization", name: "UKJobAlert", url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}/news/${article.slug}`,
-    author: {
-      "@type": "Organization",
-      name: "UKJobAlert",
-      url: SITE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "UKJobAlert",
-      url: SITE_URL,
-    },
+    isBasedOn: article.sourceUrl,
   };
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <Script
         id="news-article-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Link href="/news" className="font-semibold text-[#C8102E] hover:underline">
-        ← All news
-      </Link>
-      <p className="mt-6 text-sm font-medium text-[#C8102E]">
-        {formatNewsDate(article.date)} · Source: {article.sourceName}
-      </p>
-      <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-        {article.title}
-      </h1>
-      <p className="mt-4 text-lg leading-relaxed text-slate-600">{article.excerpt}</p>
-      <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-700">
-        {article.body.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </div>
-      <aside className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5">
-        <h2 className="font-bold text-slate-900">Source</h2>
-        <p className="mt-2 leading-relaxed text-slate-600">
-          This article is based on reporting by {article.sourceName},
-          published on {article.sourceDate}. Read the original here:{" "}
+      <article className="mx-auto max-w-3xl">
+        <Link
+          href="/news"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#C8102E] transition hover:gap-2"
+        >
+          <span aria-hidden="true">←</span> Back to all news
+        </Link>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center rounded-full bg-[#C8102E] px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+            {article.category}
+          </span>
+          <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
+            {formatNewsDate(article.date)} · Source: {article.sourceName}
+          </p>
+        </div>
+        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#082e61] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+          {article.title}
+        </h1>
+        <p className="mt-5 text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">
+          {article.excerpt}
+        </p>
+        <figure className="mt-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={article.image}
+            alt={article.imageAlt}
+            className="aspect-[16/9] w-full rounded-3xl object-cover shadow-sm"
+          />
+          <figcaption className="mt-2 text-right text-xs text-slate-500">
+            Photo: {article.imageCredit}
+          </figcaption>
+        </figure>
+        <div className="mt-8 space-y-5 text-[1.05rem] leading-8 text-slate-700">
+          {article.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <aside className="mt-12 rounded-2xl border border-slate-200 border-l-4 border-l-[#C8102E] bg-slate-50 p-5 sm:p-6">
+          <h2 className="text-base font-bold text-[#082e61]">Source and reference</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            This story is based on reporting by {article.sourceName},
+            originally published on {formatNewsDate(article.sourceDate)}.
+          </p>
           <a
             href={article.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#C8102E] hover:underline"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#C8102E] underline-offset-2 transition hover:gap-2 hover:underline"
           >
-            {article.sourceName} — {article.title}
+            Read the original source <span aria-hidden="true">→</span>
           </a>
+        </aside>
+        <p className="mt-10 text-slate-600">
+          Looking for work? Browse the latest vacancies on our{" "}
+          <Link href="/jobs" className="font-medium text-[#082e61] underline">
+            Jobs
+          </Link>{" "}
+          page.
         </p>
-      </aside>
-      <section className="mt-10">
-        <h2 className="text-xl font-bold text-slate-900">More news</h2>
-        <ul className="mt-4 space-y-3">
-          {otherArticles.map((item) => (
-            <li key={item.slug}>
-              <Link
-                href={`/news/${item.slug}`}
-                className="font-semibold text-[#C8102E] hover:underline"
+      </article>
+      {otherArticles.length > 0 ? (
+        <section className="mt-16 border-t border-slate-200 pt-10">
+          <h2 className="text-2xl font-bold tracking-tight text-[#082e61]">More news</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {otherArticles.map((item) => (
+              <article
+                key={item.slug}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                {item.title}
-              </Link>
-              <p className="text-sm text-slate-500">{formatNewsDate(item.date)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+                <Link
+                  href={`/news/${item.slug}`}
+                  className="relative block overflow-hidden"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-[#C8102E] px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-sm">
+                    {item.category}
+                  </span>
+                </Link>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                    {formatNewsDate(item.date)} · Source: {item.sourceName}
+                  </p>
+                  <h3 className="mt-2 font-bold leading-snug text-[#082e61]">
+                    <Link href={`/news/${item.slug}`} className="transition hover:text-[#C8102E]">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                    {item.excerpt}
+                  </p>
+                  <Link
+                    href={`/news/${item.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#C8102E] transition group-hover:gap-2"
+                  >
+                    Read the full story <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }
