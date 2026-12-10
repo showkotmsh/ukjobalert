@@ -162,13 +162,13 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
     <main className="grow-home">
       <section className="gh-premium-hero">
         <picture>
-          <source media="(max-width: 700px)" srcSet="/images/grow-team-header-mobile.webp" />
-          <img className="gh-hero-image" src="/images/grow-team-hero-2172.webp" srcSet="/images/grow-team-hero-960.webp 960w, /images/grow-team-hero-1440.webp 1440w, /images/grow-team-hero-2172.webp 2172w" sizes="100vw" alt="People collaborating in a modern workplace" width="2172" height="724" loading="eager" fetchPriority="high" decoding="sync" />
+          <source media="(max-width: 700px)" srcSet="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1600" />
+          <img className="gh-hero-image" src="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1600" srcSet="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="100vw" alt="Red double-decker bus on a London street" width="2172" height="724" loading="eager" fetchPriority="high" decoding="sync" />
         </picture>
         <div className="gh-premium-hero-overlay" />
 
         <div className="container gh-premium-hero-content">
-          <h1 className="grow-title">Find UK Jobs from<br className="grow-title-break" />Verified Employers</h1>
+          <h1 className="grow-title">Find UK Jobs from <br className="grow-title-break" />Verified Employers</h1>
           <Link href="/post-job" className="grow-post-cta">POST JOBS FOR FREE</Link>
           <p className="grow-subtitle">Free UK jobs from employers we've checked on Companies House.<br className="grow-subtitle-break" /> Search by role, place or job type — full-time, part-time or remote — and apply free.</p>
 
