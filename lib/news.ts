@@ -7,11 +7,19 @@ export type NewsArticle = {
   sourceUrl: string;
   sourceDate: string;
   body: string[];
+  category: string;
+  image: string;
+  imageAlt: string;
+  imageCredit: string;
 };
 
 export const NEWS_ARTICLES: NewsArticle[] = [
   {
     slug: "national-living-wage-rise-april-2027",
+    category: "Pay",
+    image: "https://images.pexels.com/photos/5277968/pexels-photo-5277968.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "British pound coins and banknotes",
+    imageCredit: "Alaur Rahman / Pexels",
     title: "National Living Wage to rise to £13.21 an hour from April 2027",
     excerpt: "From 1 April 2027, the National Living Wage for workers aged 21 and over rises to £13.21 an hour. The rates for younger workers and apprentices rise too.",
     date: "2026-12-06",
@@ -30,6 +38,10 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: "uk-unemployment-falls-to-4-6-per-cent",
+    category: "Jobs Market",
+    image: "https://images.pexels.com/photos/28763113/pexels-photo-28763113.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "Workers crossing a busy London street",
+    imageCredit: "Airam Dato-on / Pexels",
     title: "UK unemployment falls to 4.6% as the employment rate rises to 75.4%",
     excerpt: "The latest ONS labour market figures show unemployment at 4.6% in July to September 2026, with employment up and vacancies still falling.",
     date: "2026-12-06",
@@ -48,6 +60,10 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: "thousands-new-jobs-young-people-apprenticeships",
+    category: "Apprenticeships",
+    image: "https://images.pexels.com/photos/9242821/pexels-photo-9242821.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "Young workers in hard hats training inside a factory",
+    imageCredit: "Mikhail Nilov / Pexels",
     title: "Thousands of new jobs for young people as apprenticeship and work experience plans are unveiled",
     excerpt: "The government says 45,000 apprenticeships a year will be created from 2030, alongside 50,000 work experience placements a year for young people.",
     date: "2026-12-06",
@@ -66,6 +82,10 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: "norway-chooses-british-helicopters-2000-uk-jobs",
+    category: "Business",
+    image: "https://images.pexels.com/photos/12564476/pexels-photo-12564476.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "A helicopter flying against a blue sky",
+    imageCredit: "Rajesh S Balouria / Pexels",
     title: "Norway chooses British-built helicopters, supporting 2,000 UK jobs",
     excerpt: "Norway will buy AW101 Merlin helicopters built at Leonardo in Yeovil, supporting 2,000 jobs in the South-West of England.",
     date: "2026-12-06",
@@ -102,6 +122,10 @@ export function formatNewsDate(date: string): string {
 NEWS_ARTICLES.unshift(
   {
     slug: "uk-hiring-falls-again-pay-growth-slows",
+    category: "Jobs Market",
+    image: "https://images.pexels.com/photos/5439379/pexels-photo-5439379.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "A job candidate holding a CV during an interview",
+    imageCredit: "Tima Miroshnichenko / Pexels",
     title: "UK hiring falls again in November as pay growth slows",
     excerpt:
       "Permanent placements and temporary billings fell for a second month running, while starting salaries rose at their slowest pace since May.",
@@ -121,6 +145,10 @@ NEWS_ARTICLES.unshift(
   },
   {
     slug: "nhs-agenda-for-change-pay-reform-offer-england",
+    category: "NHS",
+    image: "https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "Hospital staff in scrubs talking with a patient",
+    imageCredit: "RDNE Stock project / Pexels",
     title: "NHS employers put forward Agenda for Change pay structure reform offer",
     excerpt:
       "The offer would change pay points in bands 1 to 7, backdated to 1 April 2026 if agreed, while unions consult their members.",
@@ -139,6 +167,10 @@ NEWS_ARTICLES.unshift(
   },
   {
     slug: "alstom-1-7bn-rail-deal-derby-120-jobs",
+    category: "Business",
+    image: "https://images.pexels.com/photos/33968153/pexels-photo-33968153.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    imageAlt: "A train at a platform in a British railway station",
+    imageCredit: "Mike Norris / Pexels",
     title: "Alstom's £1.7bn rail deal brings 120 new jobs to Derby",
     excerpt:
       "Alstom will build 149 new trains for Great British Railways at its Litchurch Lane site, creating 120 jobs in Derby.",
