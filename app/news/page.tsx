@@ -33,7 +33,7 @@ function ArticleCard({ article }: { article: NewsArticle }) {
       </Link>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-          {formatNewsDate(article.date)} · Source: {article.source}
+          {formatNewsDate(article.date)} · Source: {article.sourceName}
         </p>
         <h2 className="mt-2 text-lg font-bold leading-snug text-[#082e61]">
           <Link href={`/news/${article.slug}`} className="transition hover:text-[#C8102E]">
@@ -86,7 +86,7 @@ export default function NewsPage() {
           </Link>
           <div className="flex flex-col p-6 sm:p-8 lg:p-10">
             <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
-              {formatNewsDate(featured.date)} · Source: {featured.source}
+              {formatNewsDate(featured.date)} · Source: {featured.sourceName}
             </p>
             <h2 className="mt-3 text-2xl font-bold leading-tight text-[#082e61] sm:text-3xl">
               <Link href={`/news/${featured.slug}`} className="transition hover:text-[#C8102E]">
