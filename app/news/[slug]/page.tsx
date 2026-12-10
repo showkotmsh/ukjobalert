@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Script from "next/script";
+import { ArrowLeft } from "lucide-react";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { NEWS_ARTICLES, getNewsArticle, formatNewsDate } from "@/lib/news";
 
@@ -54,9 +55,19 @@ export default async function NewsArticlePage({
       <article className="mx-auto max-w-3xl">
         <Link
           href="/news"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#C8102E] transition hover:gap-2"
+          className="group inline-flex items-center gap-3 text-[15px] font-semibold text-[#082e61] no-underline [transition:color_.55s_ease] hover:text-[#C8102E]"
         >
-          <span aria-hidden="true">←</span> Back to all news
+          <span
+            aria-hidden="true"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[13px] border [border-color:rgba(8,46,97,0.18)] bg-[rgba(8,46,97,0.08)] text-[#082e61] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(8,46,97,0.06),0_6px_18px_rgba(8,46,97,0.14)] [transition:background-color_.55s_ease,border-color_.55s_ease,color_.55s_ease,transform_.45s_ease] group-hover:[transform:translateX(-3px)] group-hover:[border-color:#C8102E] group-hover:bg-[#C8102E] group-hover:text-white"
+            style={{
+              WebkitBackdropFilter: "blur(12px) saturate(170%)",
+              backdropFilter: "blur(12px) saturate(170%)",
+            }}
+          >
+            <ArrowLeft size={20} strokeWidth={2.2} />
+          </span>
+          Back to all news
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center rounded-full bg-[#C8102E] px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white">
