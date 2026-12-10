@@ -121,13 +121,9 @@ export default async function JobAlertsPage() {
         <div className="relative mx-auto max-w-[1280px] px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
           <Link
             href="/account"
-            className="inline-flex items-center gap-2 text-[13px] font-semibold"
-            style={{
-              color:
-                "rgba(255,255,255,.62)",
-            }}
+            className="liquid-glass-back-link liquid-glass-back-link--on-dark"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
             Back to account
           </Link>
 

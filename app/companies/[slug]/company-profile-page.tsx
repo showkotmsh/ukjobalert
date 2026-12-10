@@ -25,7 +25,7 @@ export default async function CompanyProfile({ params }: { params: Promise<{ slu
   return (
     <main style={{background:"#f7f9fc",minHeight:"75vh",padding:"40px 20px 80px",color:"#102a4c"}}>
       <div style={{maxWidth:1080,margin:"0 auto"}}>
-        <Link href="/companies" style={{display:"inline-flex",alignItems:"center",gap:8,color:"#17365d",textDecoration:"none",fontSize:14,marginBottom:24}}><ArrowLeft size={16}/> All Companies</Link>
+        <Link href="/companies" className="liquid-glass-back-link" style={{marginBottom:24}}><span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span> All Companies</Link>
         <section style={{background:"white",border:"1px solid #e1e7ef",borderRadius:8,padding:"32px",display:"flex",alignItems:"center",gap:22,flexWrap:"wrap"}}>
           <div style={{height:76,width:76,borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",background:"#f0f4fa",color:"#012169"}}><Building2 size={38}/></div>
           <div>

@@ -37,7 +37,7 @@ export default async function ShortlistPage(){
     <div className={styles.wrap}>
       <span className={styles.eyebrow}>EMPLOYER WORKSPACE</span>
       <h1>Shortlist Candidates</h1><p className={styles.intro}>Applications you have saved for further review.</p>
-      <div className={styles.panel}><div className={styles.head}><div><h2>Shortlisted Applications</h2><p>{valid.length} saved</p></div><Link href="/employer/applications"><ArrowLeft size={16}/> All Applicants</Link></div>
+      <div className={styles.panel}><div className={styles.head}><div><h2>Shortlisted Applications</h2><p>{valid.length} saved</p></div><Link href="/employer/applications" className="liquid-glass-back-link"><span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span> All Applicants</Link></div>
       {error?<p className={styles.empty} role="alert">Could not load shortlists: {error}</p>:valid.length===0?<div className={styles.empty}><BookmarkCheck size={34}/><p>No shortlisted applicants yet.</p><span>Visit Applicants to shortlist an application.</span></div>:valid.map(row=>{const a=applicationMap.get(row.application_id)!;return <article className={styles.item} key={row.id}>
         <div className={styles.icon}><BriefcaseBusiness size={22}/></div><div className={styles.info}><strong>{jobNames.get(a.job_id)}</strong><span>Applicant ID: {a.user_id.slice(0,8)}…</span><span>Status: {a.status}</span></div>
         <div className={styles.date}><CalendarDays size={15}/>{new Date(row.created_at).toLocaleDateString("en-GB")}</div><RemoveShortlist employerId={user.id} applicationId={a.id}/>

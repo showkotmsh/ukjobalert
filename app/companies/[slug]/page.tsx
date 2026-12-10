@@ -71,7 +71,7 @@ export default async function CompanyProfile({params}:{params:Promise<{slug:stri
   const categories = [...new Set(jobs.map(j=>get(j,["category","industry","sector"])).filter(Boolean))];
 
   return <main className={styles.page}><div className={styles.container}>
-    <nav className={styles.breadcrumb}><Link href="/companies"><ArrowLeft size={15}/> Companies</Link><span>/</span><span>{company}</span></nav>
+    <nav className={styles.breadcrumb}><Link href="/companies" className="liquid-glass-back-link"><span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span> Companies</Link><span>/</span><span>{company}</span></nav>
     <section className={styles.hero}>
       <div className={styles.logo}>{logo ? <img src={logo} alt={`${company} logo`}/> : <Building2 size={37}/>}</div>
       <div className={styles.heroText}>

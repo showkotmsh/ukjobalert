@@ -205,9 +205,9 @@ export default async function AdminPage() {
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-[#d71920]"
+          className="liquid-glass-back-link"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
 
           Back to Homepage
         </Link>

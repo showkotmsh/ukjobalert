@@ -92,7 +92,7 @@ export default function CandidateMessagesPage() {
 
   return <main className={styles.page}>
     <div className={styles.container}>
-      <div className={styles.top}><Link href="/account" className={styles.back}><ArrowLeft size={17}/> Back to Dashboard</Link>
+      <div className={styles.top}><Link href="/account" className={`${styles.back} liquid-glass-back-link`}><span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span> Back to Dashboard</Link>
         <button type="button" className={styles.refresh} onClick={() => void load()} disabled={loading}><RefreshCw size={16}/> Refresh</button></div>
       <div className={styles.heading}><span>JOB SEEKER DASHBOARD</span><h1>My Messages</h1><p>Read and reply to messages from employers about your applications.</p></div>
       {error && <div role="alert" className={styles.error}>{error}</div>}

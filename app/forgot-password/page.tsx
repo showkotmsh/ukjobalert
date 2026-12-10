@@ -369,18 +369,18 @@ export default function ForgotPasswordPage() {
 
               <Link
                 href="/login"
-                className="mx-auto flex w-fit items-center gap-2 text-[13px] font-semibold text-[#d71920] transition hover:text-[#b91319]"
+                className="mx-auto liquid-glass-back-link"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
                 Back to login
               </Link>
             </div>
 
             <Link
               href="/"
-              className="mx-auto mt-6 flex w-fit items-center gap-2 text-[12px] font-semibold text-[#667085] transition hover:text-[#101828]"
+              className="mx-auto mt-6 liquid-glass-back-link"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
               Back to homepage
             </Link>
           </div>

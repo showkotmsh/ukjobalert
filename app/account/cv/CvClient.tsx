@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import {
   CV_JOB_TYPES,
   CV_MAX_SIZE_BYTES,
@@ -156,8 +157,8 @@ export default function CvClient() {
         your CV — it is not shown to the public and is not listed by search engines.
       </p>
       <p style={{ margin: "0 0 24px" }}>
-        <Link href="/account" style={{ color: BRAND_RED, fontWeight: 600 }}>
-          ← Back to my account
+        <Link href="/account" className="liquid-glass-back-link">
+          <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span> Back to my account
         </Link>
       </p>
 

@@ -305,8 +305,8 @@ export default function CandidateProfilePage() {
     <main className={styles.page}>
       <div className={styles.container}>
         <div className={styles.topRow}>
-          <Link href="/account" className={styles.back}>
-            <ArrowLeft />
+          <Link href="/account" className={`${styles.back} liquid-glass-back-link`}>
+            <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
             Back to Dashboard
           </Link>
           <div className={styles.completion}>

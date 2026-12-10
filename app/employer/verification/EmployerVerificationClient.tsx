@@ -269,9 +269,9 @@ export default function EmployerVerificationClient() {
         <div className={styles.container}>
           <Link
             href="/employer"
-            className={styles.back}
+            className={`${styles.back} liquid-glass-back-link liquid-glass-back-link--on-dark`}
           >
-            <ArrowLeft />
+            <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
             Employer Dashboard
           </Link>
 
