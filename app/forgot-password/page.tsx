@@ -369,7 +369,7 @@ export default function ForgotPasswordPage() {
 
               <Link
                 href="/login"
-                className="mx-auto liquid-glass-back-link"
+                className="liquid-glass-back-link liquid-glass-back-link--centered"
               >
                 <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
                 Back to login
@@ -378,7 +378,7 @@ export default function ForgotPasswordPage() {
 
             <Link
               href="/"
-              className="mx-auto mt-6 liquid-glass-back-link"
+              className="mt-6 liquid-glass-back-link liquid-glass-back-link--centered"
             >
               <span aria-hidden="true" className="liquid-glass-back-icon"><ArrowLeft size={20} strokeWidth={2.2} /></span>
               Back to homepage

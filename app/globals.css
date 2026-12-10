@@ -2550,4 +2550,10 @@ a.liquid-glass-back-link--on-dark:hover > span.liquid-glass-back-icon {
   border-color: #c8102e;
   color: #ffffff;
 }
+a.liquid-glass-back-link--centered {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
 
