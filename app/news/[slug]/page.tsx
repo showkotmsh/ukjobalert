@@ -92,7 +92,7 @@ export default async function NewsArticlePage({
           <h2 className="text-base font-bold text-[#082e61]">Source and reference</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             This story is based on reporting by {article.sourceName},
-            originally published on {formatNewsDate(article.sourceDate)}.
+            originally published on {article.sourceDate}.
           </p>
           <a
             href={article.sourceUrl}
