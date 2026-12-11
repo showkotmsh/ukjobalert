@@ -2,7 +2,7 @@ import { isPublicJob } from "@/lib/job-publication";
 import type { MetadataRoute } from "next";
 import { createAdminClient } from "@/lib/supabase/admin"; import { NEWS_ARTICLES } from "@/lib/news";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE = "https://www.ukjobalert.com";
 
