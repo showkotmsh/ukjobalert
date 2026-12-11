@@ -162,7 +162,7 @@ export default function Home({ initialJobs, loadError = false }: { initialJobs: 
     <main className="grow-home">
       <section className="gh-premium-hero">
         <picture>
-          <source media="(max-width: 700px)" srcSet="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1600" />
+          <source media="(max-width: 700px)" srcSet="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=800" />
           <img className="gh-hero-image" src="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1200" srcSet="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width: 700px) 700px, 100vw" alt="Red double-decker bus on a London street" width="2172" height="724" loading="eager" fetchPriority="high" decoding="sync" />
         </picture>
         <div className="gh-premium-hero-overlay" />
