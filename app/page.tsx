@@ -2,7 +2,7 @@ import Home, { type HomeJob } from "./home-client";
 import { getPublicJobs } from "@/lib/public-jobs";
 import { pageMetadata, SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export const metadata = pageMetadata(SITE_TITLE, SITE_DESCRIPTION, "/");
 
 const organizationJsonLd = {
@@ -38,15 +38,15 @@ export default async function Page() {
     <link
       rel="preload"
       as="image"
-      href="/images/grow-team-header-mobile.webp"
+      href="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=800"
       media="(max-width: 700px)"
       fetchPriority="high"
     />
     <link
       rel="preload"
       as="image"
-      href="/images/grow-team-hero-2172.webp"
-      imageSrcSet="/images/grow-team-hero-960.webp 960w, /images/grow-team-hero-1440.webp 1440w, /images/grow-team-hero-2172.webp 2172w"
+      href="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      imageSrcSet="https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/20065555/pexels-photo-20065555.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w"
       imageSizes="100vw"
       media="(min-width: 701px)"
       fetchPriority="high"

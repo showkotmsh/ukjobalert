@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   robots: { index: true, follow: true },
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: [{ url: "/_next/image?url=%2Ficon.png&w=64&q=75", sizes: "64x64" }],
+    shortcut: "/_next/image?url=%2Ficon.png&w=32&q=75",
+    apple: "/_next/image?url=%2Ficon.png&w=256&q=75",
   },
   openGraph: {
     type: "website",

@@ -22,7 +22,7 @@ function ArticleCard({ article }: { article: NewsArticle }) {
       <Link href={`/news/${article.slug}`} className="relative block overflow-hidden" tabIndex={-1} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={article.image}
+          src={article.image.replace("w=1260&h=750", "w=800&h=476")} decoding="async"
           alt={article.imageAlt}
           loading="lazy"
           className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
@@ -76,7 +76,7 @@ export default function NewsPage() {
           <Link href={`/news/${featured.slug}`} className="relative block overflow-hidden" tabIndex={-1} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={featured.image}
+              src={featured.image.replace("w=1260&h=750", "w=1000&h=595")} fetchPriority="high" decoding="async"
               alt={featured.imageAlt}
               className="h-64 w-full object-cover transition duration-500 group-hover:scale-105 md:h-full md:min-h-[22rem]"
             />

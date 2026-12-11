@@ -86,7 +86,7 @@ export default async function NewsArticlePage({
         <figure className="mt-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={article.image}
+            src={article.image.replace("w=1260&h=750", "w=1200&h=714")} fetchPriority="high" decoding="async"
             alt={article.imageAlt}
             className="aspect-[16/9] w-full rounded-3xl object-cover shadow-sm"
           />
